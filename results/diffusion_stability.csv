@@ -1,0 +1,9 @@
+alpha (explicit unless noted),max_abs_error_t100
+0.440,1.417e-04
+0.480,1.554e-04
+0.496,1.609e-04
+0.504,4.568e+01
+0.520,8.239e+21
+0.560,9.463e+62
+implicit alpha=8,2.764e-03
+cn alpha=8,6.744e-05
