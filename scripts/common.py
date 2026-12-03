@@ -17,14 +17,15 @@ FIGS = os.path.join(ROOT, "docs", "figures")
 
 COLORS = {"explicit": "#c0392b", "implicit": "#2471a3", "cn": "#239b56",
           "spectral": "#7d3c98", "exact": "#1c2833"}
-LABELS = {"explicit": "explicit (FTCS)", "implicit": "implicit (BTCS)",
-          "cn": "Crank–Nicolson", "spectral": "Fourier spectral"}
+LABELS = {"explicit": "explicit", "implicit": "implicit",
+          "cn": "Crank–Nicolson", "spectral": "spectral"}
 
-plt.rcParams.update({"font.size": 16.5, "axes.titlesize": 17, "axes.labelsize": 16.5,
-                     "legend.fontsize": 14, "lines.linewidth": 2.6, "lines.markersize": 7.5,
-                     "axes.linewidth": 1.3, "xtick.major.width": 1.2, "ytick.major.width": 1.2,
-                     "axes.grid": True,
-                     "grid.alpha": 0.25, "savefig.dpi": 300, "legend.frameon": False})
+plt.rcParams.update({"font.size": 19, "axes.titlesize": 19, "axes.labelsize": 19,
+                     "xtick.labelsize": 17, "ytick.labelsize": 17,
+                     "legend.fontsize": 16, "lines.linewidth": 3.4, "lines.markersize": 7,
+                     "axes.linewidth": 1.6, "xtick.major.width": 1.5, "ytick.major.width": 1.5,
+                     "xtick.major.size": 6, "ytick.major.size": 6, "lines.markeredgewidth": 1.8,
+                     "axes.grid": True, "savefig.dpi": 300, "legend.frameon": False})
 
 
 def diffusion(method, problem, nx, dx, dt, tend, D, out=None):

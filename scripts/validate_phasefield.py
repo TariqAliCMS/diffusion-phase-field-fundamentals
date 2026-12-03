@@ -23,7 +23,7 @@ KAPPA, W, MOB = 1.0, 1.0, 1.0
 
 
 def allen_cahn():
-    fig, ax = plt.subplots(1, 2, figsize=(13.5, 5.6))
+    fig, ax = plt.subplots(1, 2, figsize=(11, 5.0))
     # (a) equilibrium interface: c = 1/2 [1 + tanh((x - x0) / (2 sqrt(kappa/W)))]
     nx = 256
     d = phasefield("ac", "step", nx, 1, DX, DT, 20000, 20000, "ac_tanh")
@@ -35,11 +35,11 @@ def allen_cahn():
     exact = 0.5 * (1 + np.tanh((xs - x0) / (2 * np.sqrt(KAPPA / W))))
     win = np.abs(x - x0) < 12
     err = np.abs(c[win] - 0.5 * (1 + np.tanh((x[win] - x0) / 2))).max()
-    ax[0].plot(xs - x0, exact, "-", lw=2.4, color="#1c2833", label="exact (tanh)")
-    ax[0].plot(x[win] - x0, c[win], "o", ms=6, mfc="white", mec="#c0392b", mew=1.5, label="phase field (t = 200)")
-    ax[0].set_xlabel("distance from interface"); ax[0].set_ylabel("order parameter c")
+    ax[0].plot(xs - x0, exact, "-", color="#1c2833", label="exact (tanh)")
+    ax[0].plot(x[win] - x0, c[win], "o", mfc="white", mec="#c0392b", label="phase field")
+    ax[0].set_xlabel("distance from interface"); ax[0].set_ylabel("c")
     ax[0].set_title(f"(a) Interface profile (error {err:.0e})")
-    ax[0].legend(fontsize=14.5, loc="upper left")
+    ax[0].legend(loc="upper left")
     write_csv("allen_cahn_interface.csv", ["x_minus_x0", "c_phase_field", "c_exact"],
               [(f"{a:.4f}", f"{b:.10f}", f"{0.5 * (1 + np.tanh(a / 2)):.10f}") for a, b in zip(x[win] - x0, c[win])])
 
@@ -52,11 +52,11 @@ def allen_cahn():
     t, R2 = np.array(t), np.array(R2)
     k = np.polyfit(t[1:], R2[1:], 1)[0]
     tt = np.linspace(0, t[-1], 50)
-    ax[1].plot(tt, R0 ** 2 - 4 * MOB * KAPPA * tt, "-", lw=2.4, color="#1c2833", label="exact: R² = R₀² − 4Lκt")
-    ax[1].plot(t, R2, "o", ms=6, mfc="white", mec="#c0392b", mew=1.5, label=f"phase field: slope {k:.3f}")
-    ax[1].set_xlabel("time t"); ax[1].set_ylabel("R² of the circle")
+    ax[1].plot(tt, R0 ** 2 - 4 * MOB * KAPPA * tt, "-", color="#1c2833", label="exact")
+    ax[1].plot(t, R2, "o", mfc="white", mec="#c0392b", label="phase field")
+    ax[1].set_xlabel("time t"); ax[1].set_ylabel("R²")
     ax[1].set_title(f"(b) Shrinking circle (error {abs(k + 4) / 4 * 100:.1f} %)")
-    ax[1].legend(fontsize=14.5)
+    ax[1].legend()
     fig.tight_layout()
     savefig(fig, "fig3_allen_cahn.png")
     write_csv("allen_cahn_circle.csv", ["time", "R2_phase_field", "R2_exact"],
@@ -79,15 +79,15 @@ def cahn_hilliard_linear(ax):
         ks.append(k); rates.append(r)
         rows.append((m, f"{k:.5f}", f"{r:.6f}", f"{th:.6f}", f"{abs(r - th) / abs(th) * 100:.2f}"))
     kk = np.linspace(0, 0.95, 200)
-    ax.plot(kk, MOB * kk ** 2 * (1 - 2 * KAPPA * kk ** 2), "-", lw=2.4, color="#1c2833",
-            label="theory: R(k) = Mk²(1 − 2κk²)")
-    ax.plot(ks, rates, "o", ms=7, mfc="white", mec="#c0392b", mew=1.6, label="phase field")
-    ax.axhline(0, color="grey", lw=0.8)
-    ax.axvline(1 / np.sqrt(2 * KAPPA), color="grey", lw=0.8, ls=":")
+    ax.plot(kk, MOB * kk ** 2 * (1 - 2 * KAPPA * kk ** 2), "-", color="#1c2833",
+            label="theory")
+    ax.plot(ks, rates, "o", mfc="white", mec="#c0392b", label="phase field")
+    ax.axhline(0, color="grey", lw=1.2)
+    ax.axvline(1 / np.sqrt(2 * KAPPA), color="grey", ls=":", lw=1.5)
     ax.text(1 / np.sqrt(2 * KAPPA) + 0.01, 0.05, "critical k", fontsize=13.8, color="0.35")
     ax.set_xlabel("wave number k"); ax.set_ylabel("growth rate R(k)")
-    ax.set_title("(a) Growth rate of small waves")
-    ax.legend(fontsize=14.5, loc="lower left")
+    ax.set_title("(a) Growth rate R(k)")
+    ax.legend(loc="lower left")
     write_csv("cahn_hilliard_growth_rate.csv", ["mode", "k", "rate_phase_field", "rate_theory", "error_percent"], rows)
     worst = max(float(r[4]) for r in rows)
     print(f"Cahn-Hilliard linear: max growth-rate error {worst:.2f} %")
@@ -120,14 +120,14 @@ def cahn_hilliard_coarsening(ax, ch):
     mean = np.array([c.mean() for _, c in ch])
     sel = t >= 300
     p = np.polyfit(np.log(t[sel]), np.log(L[sel]), 1)[0]
-    ax.loglog(t[1:], L[1:], "o", ms=6, mfc="white", mec="#2471a3", mew=1.5, label="phase field")
+    ax.loglog(t[1:], L[1:], "o", mfc="white", mec="#2471a3", label="phase field")
     tt = np.array([200, t[-1]])
-    ax.loglog(tt, L[-1] * (tt / t[-1]) ** (1 / 3), "k--", lw=1.4, label="t^(1/3) theory")
+    ax.loglog(tt, L[-1] * (tt / t[-1]) ** (1 / 3), "k--", lw=2.2, label="t^(1/3) theory")
     ax.set_yticks([15, 20, 25, 30]); ax.set_yticklabels(["15", "20", "25", "30"])
     ax.minorticks_off()
-    ax.set_xlabel("time t"); ax.set_ylabel("domain size  2π/⟨k⟩")
+    ax.set_xlabel("time t"); ax.set_ylabel("domain size")
     ax.set_title(f"(b) Coarsening: exponent {p:.2f}")
-    ax.legend(fontsize=14.5, loc="upper left")
+    ax.legend(loc="upper left")
     write_csv("cahn_hilliard_coarsening.csv", ["time", "domain_size", "mean_c"],
               [(f"{a:g}", f"{b:.4f}", f"{m:.12f}") for a, b, m in zip(t, L, mean)])
     drift = abs(mean[-1] - mean[0])
@@ -175,7 +175,7 @@ def gif(ch):
 if __name__ == "__main__":
     allen_cahn()
     ch, ac = two_d(run="--quick" not in sys.argv)
-    fig, ax = plt.subplots(1, 2, figsize=(13.5, 5.6))
+    fig, ax = plt.subplots(1, 2, figsize=(11, 5.0))
     cahn_hilliard_linear(ax[0])
     cahn_hilliard_coarsening(ax[1], ch)
     fig.tight_layout()
