@@ -6,8 +6,8 @@
 Model: f(c) = W c^2 (1-c)^2, gradient energy kappa |grad c|^2, W = kappa = L = M = 1,
 dx = 0.5, dt = 0.01 (as in the original codes).
 
-Figures:  docs/figures/allen_cahn_validation.png, cahn_hilliard_validation.png,
-          microstructures.png, spinodal.gif
+Figures:  docs/figures/fig3_allen_cahn.png, fig4_cahn_hilliard.png,
+          fig5_microstructures.png, spinodal.gif
 Data:     results/allen_cahn_*.csv, results/cahn_hilliard_*.csv, results/microstructure_*.npz
 """
 import os
@@ -23,7 +23,7 @@ KAPPA, W, MOB = 1.0, 1.0, 1.0
 
 
 def allen_cahn():
-    fig, ax = plt.subplots(1, 2, figsize=(11.5, 4.6))
+    fig, ax = plt.subplots(1, 2, figsize=(13.5, 5.6))
     # (a) equilibrium interface: c = 1/2 [1 + tanh((x - x0) / (2 sqrt(kappa/W)))]
     nx = 256
     d = phasefield("ac", "step", nx, 1, DX, DT, 20000, 20000, "ac_tanh")
@@ -35,11 +35,11 @@ def allen_cahn():
     exact = 0.5 * (1 + np.tanh((xs - x0) / (2 * np.sqrt(KAPPA / W))))
     win = np.abs(x - x0) < 12
     err = np.abs(c[win] - 0.5 * (1 + np.tanh((x[win] - x0) / 2))).max()
-    ax[0].plot(xs - x0, exact, "-", lw=2.4, color="#1c2833", label="exact: ½[1 + tanh(x / 2√(κ/W))]")
+    ax[0].plot(xs - x0, exact, "-", lw=2.4, color="#1c2833", label="exact (tanh)")
     ax[0].plot(x[win] - x0, c[win], "o", ms=6, mfc="white", mec="#c0392b", mew=1.5, label="phase field (t = 200)")
     ax[0].set_xlabel("distance from interface"); ax[0].set_ylabel("order parameter c")
-    ax[0].set_title(f"(a) Equilibrium interface profile  (max error {err:.0e})")
-    ax[0].legend(fontsize=10.5, loc="upper left")
+    ax[0].set_title(f"(a) Interface profile (error {err:.0e})")
+    ax[0].legend(fontsize=14.5, loc="upper left")
     write_csv("allen_cahn_interface.csv", ["x_minus_x0", "c_phase_field", "c_exact"],
               [(f"{a:.4f}", f"{b:.10f}", f"{0.5 * (1 + np.tanh(a / 2)):.10f}") for a, b in zip(x[win] - x0, c[win])])
 
@@ -55,10 +55,10 @@ def allen_cahn():
     ax[1].plot(tt, R0 ** 2 - 4 * MOB * KAPPA * tt, "-", lw=2.4, color="#1c2833", label="exact: R² = R₀² − 4Lκt")
     ax[1].plot(t, R2, "o", ms=6, mfc="white", mec="#c0392b", mew=1.5, label=f"phase field: slope {k:.3f}")
     ax[1].set_xlabel("time t"); ax[1].set_ylabel("R² of the circle")
-    ax[1].set_title(f"(b) Shrinking circle  (slope error {abs(k + 4) / 4 * 100:.1f} %)")
-    ax[1].legend(fontsize=10.5)
+    ax[1].set_title(f"(b) Shrinking circle (error {abs(k + 4) / 4 * 100:.1f} %)")
+    ax[1].legend(fontsize=14.5)
     fig.tight_layout()
-    savefig(fig, "allen_cahn_validation.png")
+    savefig(fig, "fig3_allen_cahn.png")
     write_csv("allen_cahn_circle.csv", ["time", "R2_phase_field", "R2_exact"],
               [(f"{a:g}", f"{b:.4f}", f"{R0 ** 2 - 4 * a:.4f}") for a, b in zip(t, R2)])
     print(f"Allen-Cahn: interface max error {err:.2e}; circle dR2/dt = {k:.4f} (exact -4)")
@@ -84,10 +84,10 @@ def cahn_hilliard_linear(ax):
     ax.plot(ks, rates, "o", ms=7, mfc="white", mec="#c0392b", mew=1.6, label="phase field")
     ax.axhline(0, color="grey", lw=0.8)
     ax.axvline(1 / np.sqrt(2 * KAPPA), color="grey", lw=0.8, ls=":")
-    ax.text(1 / np.sqrt(2 * KAPPA) + 0.01, 0.05, "critical k", fontsize=10, color="0.35")
+    ax.text(1 / np.sqrt(2 * KAPPA) + 0.01, 0.05, "critical k", fontsize=13.8, color="0.35")
     ax.set_xlabel("wave number k"); ax.set_ylabel("growth rate R(k)")
-    ax.set_title("(a) Spinodal instability: growth rate")
-    ax.legend(fontsize=10.5, loc="lower left")
+    ax.set_title("(a) Growth rate of small waves")
+    ax.legend(fontsize=14.5, loc="lower left")
     write_csv("cahn_hilliard_growth_rate.csv", ["mode", "k", "rate_phase_field", "rate_theory", "error_percent"], rows)
     worst = max(float(r[4]) for r in rows)
     print(f"Cahn-Hilliard linear: max growth-rate error {worst:.2f} %")
@@ -122,10 +122,12 @@ def cahn_hilliard_coarsening(ax, ch):
     p = np.polyfit(np.log(t[sel]), np.log(L[sel]), 1)[0]
     ax.loglog(t[1:], L[1:], "o", ms=6, mfc="white", mec="#2471a3", mew=1.5, label="phase field")
     tt = np.array([200, t[-1]])
-    ax.loglog(tt, L[-1] * (tt / t[-1]) ** (1 / 3), "k--", lw=1.4, label="t^(1/3)  (Lifshitz–Slyozov)")
+    ax.loglog(tt, L[-1] * (tt / t[-1]) ** (1 / 3), "k--", lw=1.4, label="t^(1/3) theory")
+    ax.set_yticks([15, 20, 25, 30]); ax.set_yticklabels(["15", "20", "25", "30"])
+    ax.minorticks_off()
     ax.set_xlabel("time t"); ax.set_ylabel("domain size  2π/⟨k⟩")
-    ax.set_title(f"(b) Coarsening: exponent {p:.2f} for t > 300")
-    ax.legend(fontsize=10.5, loc="upper left")
+    ax.set_title(f"(b) Coarsening: exponent {p:.2f}")
+    ax.legend(fontsize=14.5, loc="upper left")
     write_csv("cahn_hilliard_coarsening.csv", ["time", "domain_size", "mean_c"],
               [(f"{a:g}", f"{b:.4f}", f"{m:.12f}") for a, b, m in zip(t, L, mean)])
     drift = abs(mean[-1] - mean[0])
@@ -142,12 +144,12 @@ def microstructures(ch, ac):
         for a, (s, c) in zip(axes[r], snaps):
             a.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
             a.set_xticks([]); a.set_yticks([]); a.grid(False)
-            a.set_title(f"t = {s * DT:g}", fontsize=12)
-        axes[r][1].text(0.5, 1.17, title, transform=axes[r][1].transAxes, ha="center", fontsize=13)
+            a.set_title(f"t = {s * DT:g}", fontsize=16.6)
+        axes[r][1].text(0.5, 1.17, title, transform=axes[r][1].transAxes, ha="center", fontsize=17.9)
     fig.subplots_adjust(hspace=0.32, wspace=0.05)
-    fig.savefig(os.path.join(FIGS, "microstructures.png"), dpi=170, bbox_inches="tight")
+    fig.savefig(os.path.join(FIGS, "fig5_microstructures.png"), dpi=170, bbox_inches="tight")
     plt.close(fig)
-    print("wrote docs/figures/microstructures.png")
+    print("wrote docs/figures/fig5_microstructures.png")
     np.savez_compressed(os.path.join(RESULTS, "microstructure_snapshots.npz"),
                         note="c stored as uint8: c = value / 255",
                         ch_time=np.array([s * DT for s, _ in ch]),
@@ -173,10 +175,10 @@ def gif(ch):
 if __name__ == "__main__":
     allen_cahn()
     ch, ac = two_d(run="--quick" not in sys.argv)
-    fig, ax = plt.subplots(1, 2, figsize=(11.5, 4.6))
+    fig, ax = plt.subplots(1, 2, figsize=(13.5, 5.6))
     cahn_hilliard_linear(ax[0])
     cahn_hilliard_coarsening(ax[1], ch)
     fig.tight_layout()
-    savefig(fig, "cahn_hilliard_validation.png")
+    savefig(fig, "fig4_cahn_hilliard.png")
     microstructures(ch, ac)
     gif(ch)

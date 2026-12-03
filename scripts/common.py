@@ -20,7 +20,10 @@ COLORS = {"explicit": "#c0392b", "implicit": "#2471a3", "cn": "#239b56",
 LABELS = {"explicit": "explicit (FTCS)", "implicit": "implicit (BTCS)",
           "cn": "Crank–Nicolson", "spectral": "Fourier spectral"}
 
-plt.rcParams.update({"font.size": 12.5, "axes.linewidth": 1.1, "axes.grid": True,
+plt.rcParams.update({"font.size": 16.5, "axes.titlesize": 17, "axes.labelsize": 16.5,
+                     "legend.fontsize": 14, "lines.linewidth": 2.6, "lines.markersize": 7.5,
+                     "axes.linewidth": 1.3, "xtick.major.width": 1.2, "ytick.major.width": 1.2,
+                     "axes.grid": True,
                      "grid.alpha": 0.25, "savefig.dpi": 300, "legend.frameon": False})
 
 
