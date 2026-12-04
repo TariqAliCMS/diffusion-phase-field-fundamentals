@@ -137,15 +137,19 @@ def cahn_hilliard_coarsening(ax, ch):
 
 def microstructures(ch, ac):
     pick = lambda snaps, times: [min(snaps, key=lambda s: abs(s[0] * DT - T)) for T in times]
-    rows = [("Cahn–Hilliard (conserved): spinodal decomposition", pick(ch, (100, 300, 1000))),
-            ("Allen–Cahn (non-conserved): domain coarsening", pick(ac, (20, 80, 300)))]
-    fig, axes = plt.subplots(2, 3, figsize=(11, 7.6))
+    rows = [("Cahn–Hilliard (conserved): spinodal decomposition", pick(ch, (0, 100, 300, 1000))),
+            ("Allen–Cahn (non-conserved): domain coarsening", pick(ac, (0, 20, 80, 300)))]
+    fig, axes = plt.subplots(2, 4, figsize=(14.5, 7.8))
     for r, (title, snaps) in enumerate(rows):
         for a, (s, c) in zip(axes[r], snaps):
-            a.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
+            if s == 0:
+                a.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0.499, vmax=0.501, interpolation="nearest")
+                a.set_title("t = 0: 0.5 ± 0.001", fontsize=16.6)
+            else:
+                a.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
+                a.set_title(f"t = {s * DT:g}", fontsize=16.6)
             a.set_xticks([]); a.set_yticks([]); a.grid(False)
-            a.set_title(f"t = {s * DT:g}", fontsize=16.6)
-        axes[r][1].text(0.5, 1.17, title, transform=axes[r][1].transAxes, ha="center", fontsize=17.9)
+        axes[r][1].text(1.03, 1.17, title, transform=axes[r][1].transAxes, ha="center", fontsize=17.9)
     fig.subplots_adjust(hspace=0.32, wspace=0.05)
     fig.savefig(os.path.join(FIGS, "fig5_microstructures.png"), dpi=170, bbox_inches="tight")
     plt.close(fig)
@@ -162,11 +166,15 @@ def microstructures(ch, ac):
 def gif(snaps, name):
     first = next(k for k, (_, c) in enumerate(snaps) if c.std() > 0.15)
     frames = []
-    for st, c in snaps[first:]:
+    for st, c in [snaps[0]] + snaps[first:]:
         fig, ax = plt.subplots(figsize=(4.0, 4.45))
-        ax.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
+        if st == 0:
+            ax.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0.499, vmax=0.501, interpolation="nearest")
+            ax.set_title("t = 0: 0.5 ± 0.001", fontsize=22)
+        else:
+            ax.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
+            ax.set_title(f"t = {st * DT:g}", fontsize=22)
         ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
-        ax.set_title(f"t = {st * DT:g}", fontsize=22)
         fig.subplots_adjust(left=0.02, right=0.98, bottom=0.02, top=0.88)
         fig.canvas.draw()
         frames.append(Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()))
@@ -174,7 +182,7 @@ def gif(snaps, name):
     pal = frames[-1].quantize(colors=255, method=Image.Quantize.MEDIANCUT)
     q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
     out = os.path.join(FIGS, name)
-    q[0].save(out, save_all=True, append_images=q[1:], duration=[90] * (len(q) - 1) + [1500], loop=0)
+    q[0].save(out, save_all=True, append_images=q[1:], duration=[1500] + [90] * (len(q) - 2) + [1500], loop=0)
     print(f"wrote docs/figures/{name} ({os.path.getsize(out) / 1e6:.1f} MB)")
 
 
