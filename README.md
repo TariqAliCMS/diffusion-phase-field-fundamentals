@@ -13,12 +13,12 @@ phase field + crystal plasticity.
 
 | Cahn–Hilliard (conserved) | Allen–Cahn (non-conserved) |
 |:---:|:---:|
-| <img src="docs/figures/spinodal.gif?v=5" width="320"> | <img src="docs/figures/allen_cahn.gif?v=5" width="320"> |
+| <img src="docs/figures/spinodal.gif?v=6" width="320"> | <img src="docs/figures/allen_cahn.gif?v=6" width="320"> |
 | Spinodal decomposition: the two phases stay 50/50 and coarsen slowly. | Domain coarsening: domains grow and merge freely until two flat stripes remain. |
 
 <p align="center"><em>Both start from the same initial state on a 256 × 256 grid: a uniform mixture c = 0.5 plus
-random noise of ±0.001. The first frame shows this noise on a stretched colour scale (0.499 to 0.501);
-all later frames use the full scale 0 to 1.</em></p>
+random noise of ±0.001. The first frame shows this noise in grey on a stretched scale (0.499 to 0.501);
+all later frames use the colour scale 0 to 1.</em></p>
 
 ## Results at a glance
 
@@ -103,10 +103,10 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ### Microstructures
 
-<p align="center"><img src="docs/figures/fig5_microstructures.png?v=8" width="100%"></p>
+<p align="center"><img src="docs/figures/fig5_microstructures.png?v=9" width="100%"></p>
 
-- **t = 0** (first column) is the starting noise, c = 0.5 ± 0.001, shown on a stretched
-  colour scale so that it is visible; the other panels use the scale 0 to 1.
+- **t = 0** (first column) is the starting noise, c = 0.5 ± 0.001, shown in grey on a
+  stretched scale (0.499 to 0.501) so that it is visible; the colour bar applies to all other panels.
 - The **second column** (t = 65 and t = 9) is pale because the pattern has only just
   appeared: c still lies between about 0.35 and 0.65, close to 0.5. One column later it has
   grown to the full contrast, c ≈ 0 (blue) and c ≈ 1 (red).

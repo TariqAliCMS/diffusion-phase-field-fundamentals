@@ -143,8 +143,8 @@ def microstructures(ch, ac):
     for r, (title, snaps) in enumerate(rows):
         for a, (s, c) in zip(axes[r], snaps):
             if s == 0:
-                a.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0.499, vmax=0.501, interpolation="nearest")
-                a.set_title("t = 0 (noise)", fontsize=21)
+                a.imshow(c.T, origin="lower", cmap="gray", vmin=0.499, vmax=0.501, interpolation="nearest")
+                a.set_title("t = 0: 0.5 ± 0.001", fontsize=21)
             else:
                 im = a.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
                 a.set_title(f"t = {s * DT:g}", fontsize=21)
@@ -174,7 +174,7 @@ def gif(snaps, name, nframes=100):
     for st, c in [snaps[0]] + [snaps[k] for k in idx]:
         fig, ax = plt.subplots(figsize=(4.0, 4.45))
         if st == 0:
-            ax.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0.499, vmax=0.501, interpolation="nearest")
+            ax.imshow(c.T, origin="lower", cmap="gray", vmin=0.499, vmax=0.501, interpolation="nearest")
             ax.set_title("t = 0: 0.5 ± 0.001", fontsize=22)
         else:
             ax.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
