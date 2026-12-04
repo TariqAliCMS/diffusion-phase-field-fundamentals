@@ -103,10 +103,13 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ### Microstructures
 
-<p align="center"><img src="docs/figures/fig5_microstructures.png?v=7" width="100%"></p>
+<p align="center"><img src="docs/figures/fig5_microstructures.png?v=8" width="100%"></p>
 
 - **t = 0** (first column) is the starting noise, c = 0.5 ± 0.001, shown on a stretched
   colour scale so that it is visible; the other panels use the scale 0 to 1.
+- The **second column** (t = 65 and t = 9) is pale because the pattern has only just
+  appeared: c still lies between about 0.35 and 0.65, close to 0.5. One column later it has
+  grown to the full contrast, c ≈ 0 (blue) and c ≈ 1 (red).
 - **Cahn–Hilliard** keeps the 50/50 composition (total c is conserved to 10⁻¹⁴), so
   the two phases form interpenetrating domains that slowly coarsen.
 - **Allen–Cahn** does not conserve c, so domains simply grow and merge until the box
