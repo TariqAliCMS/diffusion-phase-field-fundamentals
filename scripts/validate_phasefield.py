@@ -106,8 +106,8 @@ def length_scale(c):
 def two_d(run):
     n = 256
     if run:
-        phasefield("ch", "random", n, n, DX, DT, 100000, 2000, "ch_spinodal", 0.5)
-        phasefield("ac", "random", n, n, DX, DT, 30000, 600, "ac_coarsening", 0.5)
+        phasefield("ch", "random", n, n, DX, DT, 100000, 500, "ch_spinodal", 0.5)
+        phasefield("ac", "random", n, n, DX, DT, 30000, 150, "ac_coarsening", 0.5)
     from common import RUNS
     ch = snapshots(os.path.join(RUNS, "ch_spinodal"), (n, n))
     ac = snapshots(os.path.join(RUNS, "ac_coarsening"), (n, n))
@@ -120,7 +120,7 @@ def cahn_hilliard_coarsening(ax, ch):
     mean = np.array([c.mean() for _, c in ch])
     sel = t >= 300
     p = np.polyfit(np.log(t[sel]), np.log(L[sel]), 1)[0]
-    ax.loglog(t[1:], L[1:], "o", mfc="white", mec="#2471a3", label="phase field")
+    ax.loglog(t[4::4], L[4::4], "o", mfc="white", mec="#2471a3", label="phase field")
     tt = np.array([200, t[-1]])
     ax.loglog(tt, L[-1] * (tt / t[-1]) ** (1 / 3), "k--", lw=2.2, label="t^(1/3) theory")
     ax.set_yticks([15, 20, 25, 30]); ax.set_yticklabels(["15", "20", "25", "30"])
@@ -156,17 +156,18 @@ def microstructures(ch, ac):
     print("wrote docs/figures/fig5_microstructures.png")
     np.savez_compressed(os.path.join(RESULTS, "microstructure_snapshots.npz"),
                         note="c stored as uint8: c = value / 255",
-                        ch_time=np.array([s * DT for s, _ in ch]),
-                        ch_c=np.array([np.round(np.clip(c, 0, 1) * 255) for _, c in ch], np.uint8),
-                        ac_time=np.array([s * DT for s, _ in ac]),
-                        ac_c=np.array([np.round(np.clip(c, 0, 1) * 255) for _, c in ac], np.uint8))
+                        ch_time=np.array([s * DT for s, _ in ch[::4]]),
+                        ch_c=np.array([np.round(np.clip(c, 0, 1) * 255) for _, c in ch[::4]], np.uint8),
+                        ac_time=np.array([s * DT for s, _ in ac[::4]]),
+                        ac_c=np.array([np.round(np.clip(c, 0, 1) * 255) for _, c in ac[::4]], np.uint8))
     print("wrote results/microstructure_snapshots.npz")
 
 
-def gif(snaps, name):
-    first = next(k for k, (_, c) in enumerate(snaps) if c.std() > 0.15)
+def gif(snaps, name, nframes=100):
+    first = next(k for k, (_, c) in enumerate(snaps) if c.std() > 0.02)
+    idx = np.unique(np.round(np.geomspace(first, len(snaps) - 1, nframes)).astype(int))
     frames = []
-    for st, c in [snaps[0]] + snaps[first:]:
+    for st, c in [snaps[0]] + [snaps[k] for k in idx]:
         fig, ax = plt.subplots(figsize=(4.0, 4.45))
         if st == 0:
             ax.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0.499, vmax=0.501, interpolation="nearest")

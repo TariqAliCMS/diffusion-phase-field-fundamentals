@@ -13,7 +13,7 @@ phase field + crystal plasticity.
 
 | Cahn–Hilliard (conserved) | Allen–Cahn (non-conserved) |
 |:---:|:---:|
-| <img src="docs/figures/spinodal.gif?v=4" width="320"> | <img src="docs/figures/allen_cahn.gif?v=4" width="320"> |
+| <img src="docs/figures/spinodal.gif?v=5" width="320"> | <img src="docs/figures/allen_cahn.gif?v=5" width="320"> |
 | Spinodal decomposition: the two phases stay 50/50 and coarsen slowly. | Domain coarsening: domains grow and merge freely until two flat stripes remain. |
 
 <p align="center"><em>Both start from the same initial state on a 256 × 256 grid: a uniform mixture c = 0.5 plus
@@ -93,7 +93,7 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ### Cahn–Hilliard
 
-<p align="center"><img src="docs/figures/fig4_cahn_hilliard.png?v=2" width="100%"></p>
+<p align="center"><img src="docs/figures/fig4_cahn_hilliard.png?v=3" width="100%"></p>
 
 - **(a) Spinodal instability.** A tiny wave of wavenumber k on a 50/50 mixture grows at
   R(k) = Mk²(1 − 2κk²). Long waves grow, waves shorter than the critical
@@ -103,7 +103,7 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ### Microstructures
 
-<p align="center"><img src="docs/figures/fig5_microstructures.png?v=5" width="100%"></p>
+<p align="center"><img src="docs/figures/fig5_microstructures.png?v=6" width="100%"></p>
 
 - **t = 0** (first column) is the starting noise, c = 0.5 ± 0.001, shown on a stretched
   colour scale so that it is visible; the other panels use the scale 0 to 1.
