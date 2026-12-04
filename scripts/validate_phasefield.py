@@ -160,8 +160,9 @@ def microstructures(ch, ac):
 
 
 def gif(snaps, name):
+    first = next(k for k, (_, c) in enumerate(snaps) if c.std() > 0.15)
     frames = []
-    for st, c in snaps:
+    for st, c in snaps[first:]:
         fig, ax = plt.subplots(figsize=(4.0, 4.45))
         ax.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
         ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
