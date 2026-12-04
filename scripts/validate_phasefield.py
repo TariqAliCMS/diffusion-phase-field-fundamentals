@@ -137,15 +137,15 @@ def cahn_hilliard_coarsening(ax, ch):
 
 def microstructures(ch, ac):
     pick = lambda snaps, times: [min(snaps, key=lambda s: abs(s[0] * DT - T)) for T in times]
-    rows = [("Cahn–Hilliard (conserved): spinodal decomposition", pick(ch, (100, 300, 1000))),
-            ("Allen–Cahn (non-conserved): domain coarsening", pick(ac, (20, 80, 300)))]
-    fig, axes = plt.subplots(2, 3, figsize=(11, 7.6))
+    rows = [("Cahn–Hilliard (conserved): spinodal decomposition", pick(ch, (0, 100, 300, 1000))),
+            ("Allen–Cahn (non-conserved): domain coarsening", pick(ac, (0, 20, 80, 300)))]
+    fig, axes = plt.subplots(2, 4, figsize=(14, 7.4))
     for r, (title, snaps) in enumerate(rows):
         for a, (s, c) in zip(axes[r], snaps):
             a.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
             a.set_xticks([]); a.set_yticks([]); a.grid(False)
             a.set_title(f"t = {s * DT:g}", fontsize=16.6)
-        axes[r][1].text(0.5, 1.17, title, transform=axes[r][1].transAxes, ha="center", fontsize=17.9)
+        axes[r][1].text(1.03, 1.17, title, transform=axes[r][1].transAxes, ha="center", fontsize=17.9)
     fig.subplots_adjust(hspace=0.32, wspace=0.05)
     fig.savefig(os.path.join(FIGS, "fig5_microstructures.png"), dpi=170, bbox_inches="tight")
     plt.close(fig)
@@ -159,12 +159,17 @@ def microstructures(ch, ac):
     print("wrote results/microstructure_snapshots.npz")
 
 
-def gif(snaps, name, skip=2):
-    cmap = plt.get_cmap("RdBu_r")
+def gif(snaps, name):
     frames = []
-    for s, c in snaps[skip:]:
-        rgb = (cmap(np.clip(c.T[::-1], 0, 1))[..., :3] * 255).astype(np.uint8)
-        frames.append(Image.fromarray(rgb).resize((320, 320), Image.BILINEAR))
+    for st, c in snaps:
+        fig, ax = plt.subplots(figsize=(4.0, 4.45))
+        ax.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
+        ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
+        ax.set_title(f"t = {st * DT:g}", fontsize=22)
+        fig.subplots_adjust(left=0.02, right=0.98, bottom=0.02, top=0.88)
+        fig.canvas.draw()
+        frames.append(Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()))
+        plt.close(fig)
     pal = frames[-1].quantize(colors=255, method=Image.Quantize.MEDIANCUT)
     q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
     out = os.path.join(FIGS, name)
@@ -182,4 +187,4 @@ if __name__ == "__main__":
     savefig(fig, "fig4_cahn_hilliard.png")
     microstructures(ch, ac)
     gif(ch, "spinodal.gif")
-    gif(ac, "allen_cahn.gif", skip=0)
+    gif(ac, "allen_cahn.gif")

@@ -13,8 +13,8 @@ phase field + crystal plasticity.
 
 | Cahn–Hilliard (conserved) | Allen–Cahn (non-conserved) |
 |:---:|:---:|
-| <img src="docs/figures/spinodal.gif" width="320"> | <img src="docs/figures/allen_cahn.gif" width="320"> |
-| Spinodal decomposition: the two phases stay 50/50 and coarsen slowly. | Domain coarsening: domains grow and merge freely until two flat stripes remain. |
+| <img src="docs/figures/spinodal.gif?v=2" width="320"> | <img src="docs/figures/allen_cahn.gif?v=2" width="320"> |
+| Spinodal decomposition from t = 0: the two phases stay 50/50 and coarsen slowly. | Domain coarsening from t = 0: domains grow and merge freely until two flat stripes remain. |
 
 <p align="center"><em>Both start from the same nearly uniform mixture on a 256 × 256 grid.</em></p>
 
@@ -101,7 +101,7 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ### Microstructures
 
-<p align="center"><img src="docs/figures/fig5_microstructures.png?v=2" width="100%"></p>
+<p align="center"><img src="docs/figures/fig5_microstructures.png?v=3" width="100%"></p>
 
 - **Cahn–Hilliard** keeps the 50/50 composition (total c is conserved to 10⁻¹⁴), so
   the two phases form interpenetrating domains that slowly coarsen.
