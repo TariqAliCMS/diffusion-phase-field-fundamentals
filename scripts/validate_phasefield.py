@@ -137,20 +137,20 @@ def cahn_hilliard_coarsening(ax, ch):
 
 def microstructures(ch, ac):
     pick = lambda snaps, times: [min(snaps, key=lambda s: abs(s[0] * DT - T)) for T in times]
-    rows = [("Cahn–Hilliard (conserved): spinodal decomposition", pick(ch, (0, 100, 300, 1000))),
-            ("Allen–Cahn (non-conserved): domain coarsening", pick(ac, (0, 20, 80, 300)))]
-    fig, axes = plt.subplots(2, 4, figsize=(14.5, 7.8))
+    rows = [("Cahn–Hilliard (conserved): spinodal decomposition", pick(ch, (0, 65, 80, 300, 1000))),
+            ("Allen–Cahn (non-conserved): domain coarsening", pick(ac, (0, 9, 12, 30, 300)))]
+    fig, axes = plt.subplots(2, 5, figsize=(17, 8.0))
     for r, (title, snaps) in enumerate(rows):
         for a, (s, c) in zip(axes[r], snaps):
             if s == 0:
                 a.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0.499, vmax=0.501, interpolation="nearest")
-                a.set_title("t = 0: 0.5 ± 0.001", fontsize=16.6)
+                a.set_title("t = 0 (noise)", fontsize=21)
             else:
                 a.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
-                a.set_title(f"t = {s * DT:g}", fontsize=16.6)
+                a.set_title(f"t = {s * DT:g}", fontsize=21)
             a.set_xticks([]); a.set_yticks([]); a.grid(False)
-        axes[r][1].text(1.03, 1.17, title, transform=axes[r][1].transAxes, ha="center", fontsize=17.9)
-    fig.subplots_adjust(hspace=0.32, wspace=0.05)
+        axes[r][2].text(0.5, 1.2, title, transform=axes[r][2].transAxes, ha="center", fontsize=22)
+    fig.subplots_adjust(hspace=0.36, wspace=0.05)
     fig.savefig(os.path.join(FIGS, "fig5_microstructures.png"), dpi=170, bbox_inches="tight")
     plt.close(fig)
     print("wrote docs/figures/fig5_microstructures.png")

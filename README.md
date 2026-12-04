@@ -103,7 +103,7 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ### Microstructures
 
-<p align="center"><img src="docs/figures/fig5_microstructures.png?v=6" width="100%"></p>
+<p align="center"><img src="docs/figures/fig5_microstructures.png?v=7" width="100%"></p>
 
 - **t = 0** (first column) is the starting noise, c = 0.5 ± 0.001, shown on a stretched
   colour scale so that it is visible; the other panels use the scale 0 to 1.
