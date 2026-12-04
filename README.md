@@ -11,10 +11,12 @@ Every solver is checked against an exact or analytical result.
 This is the foundation of a series that builds up from phase field to coupled
 phase field + crystal plasticity.
 
-<p align="center">
-  <img src="docs/figures/spinodal.gif" width="320"><br>
-  <em>Spinodal decomposition (Cahn–Hilliard), 256 × 256, from a uniform mixture to coarsening domains.</em>
-</p>
+| Cahn–Hilliard (conserved) | Allen–Cahn (non-conserved) |
+|:---:|:---:|
+| <img src="docs/figures/spinodal.gif" width="320"> | <img src="docs/figures/allen_cahn.gif" width="320"> |
+| Spinodal decomposition: the two phases stay 50/50 and coarsen slowly. | Domain coarsening: domains grow and merge freely until two flat stripes remain. |
+
+<p align="center"><em>Both start from the same nearly uniform mixture on a 256 × 256 grid.</em></p>
 
 ## Results at a glance
 

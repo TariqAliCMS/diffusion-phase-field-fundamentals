@@ -7,7 +7,7 @@ Model: f(c) = W c^2 (1-c)^2, gradient energy kappa |grad c|^2, W = kappa = L = M
 dx = 0.5, dt = 0.01 (as in the original codes).
 
 Figures:  docs/figures/fig3_allen_cahn.png, fig4_cahn_hilliard.png,
-          fig5_microstructures.png, spinodal.gif
+          fig5_microstructures.png, spinodal.gif, allen_cahn.gif
 Data:     results/allen_cahn_*.csv, results/cahn_hilliard_*.csv, results/microstructure_*.npz
 """
 import os
@@ -159,17 +159,17 @@ def microstructures(ch, ac):
     print("wrote results/microstructure_snapshots.npz")
 
 
-def gif(ch):
+def gif(snaps, name, skip=2):
     cmap = plt.get_cmap("RdBu_r")
     frames = []
-    for s, c in ch[2:]:
+    for s, c in snaps[skip:]:
         rgb = (cmap(np.clip(c.T[::-1], 0, 1))[..., :3] * 255).astype(np.uint8)
         frames.append(Image.fromarray(rgb).resize((320, 320), Image.BILINEAR))
     pal = frames[-1].quantize(colors=255, method=Image.Quantize.MEDIANCUT)
     q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
-    out = os.path.join(FIGS, "spinodal.gif")
+    out = os.path.join(FIGS, name)
     q[0].save(out, save_all=True, append_images=q[1:], duration=[90] * (len(q) - 1) + [1500], loop=0)
-    print(f"wrote docs/figures/spinodal.gif ({os.path.getsize(out) / 1e6:.1f} MB)")
+    print(f"wrote docs/figures/{name} ({os.path.getsize(out) / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":
@@ -181,4 +181,5 @@ if __name__ == "__main__":
     fig.tight_layout()
     savefig(fig, "fig4_cahn_hilliard.png")
     microstructures(ch, ac)
-    gif(ch)
+    gif(ch, "spinodal.gif")
+    gif(ac, "allen_cahn.gif", skip=0)
