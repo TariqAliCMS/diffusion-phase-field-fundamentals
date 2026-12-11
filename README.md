@@ -122,7 +122,7 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ## 3. Coupled Allen–Cahn + Cahn–Hilliard: precipitate growth
 
-<p align="center"><img src="docs/figures/precipitate_growth_phase.gif" width="100%"></p>
+<p align="center"><img src="docs/figures/precipitate_growth_phase.gif?v=2" width="100%"></p>
 <p align="center"><em>Phase field φ (yellow: matrix, black: interface, red: precipitate) of a precipitate
 growing from a seed of radius 10 in a supersaturated matrix, for four supersaturations Ω.</em></p>
 
@@ -174,7 +174,7 @@ phase compositions with equal chemical potential; the KKS model with elasticity 
 
 ### From random noise to the final microstructure
 
-<p align="center"><img src="docs/figures/coupled_noise.gif?v=5" width="80%"></p>
+<p align="center"><img src="docs/figures/coupled_noise.gif?v=6" width="80%"></p>
 <p align="center"><em>Phase field φ (yellow: matrix, black: interface, red: precipitate) from a random initial state to
 t = 5000 on a 512 × 512 grid. The frames are spaced logarithmically in time, so the onset at
 t ≈ 1–5 is visible.</em></p>
@@ -182,7 +182,7 @@ t ≈ 1–5 is visible.</em></p>
 The same model, now started from noise: c = c̄ ± 0.05 at random and φ uniformly random
 between 0 and 1, for two mean compositions.
 
-<p align="center"><img src="docs/figures/fig7_coupled_noise.png?v=3" width="100%"></p>
+<p align="center"><img src="docs/figures/fig7_coupled_noise.png?v=4" width="100%"></p>
 
 - **c̄ = 0.5** (equal amounts of both phases): the whole box separates at once into a fine,
   interconnected pattern by t ≈ 4, which then coarsens into a few large domains.

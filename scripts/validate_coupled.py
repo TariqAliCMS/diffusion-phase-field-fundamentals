@@ -22,7 +22,7 @@ EARLY = dict(nsteps=200, nout=5)
 COLORS = ["#2166ac", "#67a9cf", "#ef8a62", "#b2182b"]
 CMAP = plt.get_cmap("RdYlBu_r")
 PHASE = matplotlib.colors.LinearSegmentedColormap.from_list(
-    "phase", [(0.0, "#ffd21f"), (0.5, "#000000"), (1.0, "#c0141e")])
+    "phase", [(0.0, "#e0a800"), (0.5, "#000000"), (1.0, "#c0141e")])
 try:
     FONT = ImageFont.truetype("DejaVuSans-Bold.ttf", 22)
 except OSError:
