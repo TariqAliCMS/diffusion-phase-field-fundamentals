@@ -129,14 +129,14 @@ Two fields are solved together: the composition c (conserved, Cahn–Hilliard) a
 parameter φ that marks the phase (non-conserved, Allen–Cahn, φ = 0 matrix, φ = 1 precipitate):
 
 ```math
-\Large f(c,\phi) = \big[1-h(\phi)\big]\,c^2 + h(\phi)\,(1-c)^2 + \phi^2(1-\phi)^2,
-\qquad h(\phi) = \phi^3(10 - 15\phi + 6\phi^2)
+\Large \boldsymbol{f(c,\phi) = \big[1-h(\phi)\big]\,c^2 + h(\phi)\,(1-c)^2 + \phi^2(1-\phi)^2,
+\qquad h(\phi) = \phi^3(10 - 15\phi + 6\phi^2)}
 ```
 
 ```math
-\Large \frac{\partial c}{\partial t} = M\nabla^2\Big(\frac{\partial f}{\partial c} - 2\kappa_c\nabla^2 c\Big),
+\Large \boldsymbol{\frac{\partial c}{\partial t} = M\nabla^2\Big(\frac{\partial f}{\partial c} - 2\kappa_c\nabla^2 c\Big),
 \qquad
-\frac{\partial \phi}{\partial t} = -L\Big(\frac{\partial f}{\partial \phi} - 2\kappa_\phi\nabla^2 \phi\Big)
+\frac{\partial \phi}{\partial t} = -L\Big(\frac{\partial f}{\partial \phi} - 2\kappa_\phi\nabla^2 \phi\Big)}
 ```
 
 The matrix free energy is c² and the precipitate's is (1 − c)², so the equilibrium
@@ -149,7 +149,7 @@ one composition c at every point. It is not the KKS model, which splits c into s
 phase compositions with equal chemical potential; the KKS model with elasticity is in
 [anisotropic-precipitate-shapes](https://github.com/TariqAliCMS/anisotropic-precipitate-shapes).
 
-<p align="center"><img src="docs/figures/fig6_coupled_growth.png?v=2" width="100%"></p>
+<p align="center"><img src="docs/figures/fig6_coupled_growth.png?v=3" width="100%"></p>
 
 - **(a) Flat precipitate (1D).** The exact solution (Zener) is X − X₀ = λ√(Dt), with
   Ω = √π (λ/2) e^(λ²/4) erfc(λ/2). The simulated λ matches to within 0.03 % for all four
@@ -191,7 +191,7 @@ between 0 and 1, for two mean compositions.
   uniform state is metastable: a precipitate needs a nucleus to start, which is why the growth
   tests above begin from a seed.
 
-<p align="center"><img src="docs/figures/fig8_coupled_noise_kinetics.png?v=3" width="100%"></p>
+<p align="center"><img src="docs/figures/fig8_coupled_noise_kinetics.png?v=4" width="100%"></p>
 
 | c̄ | matrix c | precipitate c | lever rule (c̄ − c_m)/(c_p − c_m) | simulated fraction ⟨φ⟩ |
 |---|---|---|---|---|

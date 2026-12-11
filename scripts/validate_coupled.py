@@ -126,25 +126,26 @@ def figure(r1, r2):
     for om, col in zip(SUPERSAT, COLORS):
         t, X, _, _ = r1[om]
         s = np.sqrt(D * t)
-        ax[0].plot(s[::4], X[::4], "o", color=col, mfc="none")
-        ax[0].plot(s, lam_planar(om) * s, color=col, label=f"Ω = {om:g}")
+        ax[0].plot(s[::4], X[::4], "o", color=col, mfc="none", ms=9, mew=2.2)
+        ax[0].plot(s, lam_planar(om) * s, color=col, lw=5, label=f"Ω = {om:g}")
         t, R, _, _ = r2[om]
-        ax[1].plot(D * t, R ** 2, "o", color=col, mfc="none")
+        ax[1].plot(D * t, R ** 2, "o", color=col, mfc="none", ms=9, mew=2.2)
         w = t >= 0.4 * t[-1]
         b = np.mean(R[w] ** 2 - lam_cylinder(om) ** 2 * D * t[w])
-        ax[1].plot(D * t, b + lam_cylinder(om) ** 2 * D * t, color=col, label=f"Ω = {om:g}")
+        ax[1].plot(D * t, b + lam_cylinder(om) ** 2 * D * t, color=col, lw=5, label=f"Ω = {om:g}")
     ax[0].set_xlabel("√(Dt)"); ax[0].set_ylabel("interface advance  X − X₀")
     ax[0].set_title("flat precipitate (1D)")
     ax[1].set_xlabel("Dt"); ax[1].set_ylabel("R²")
     ax[1].set_title("circular precipitate (2D)")
     om_f = np.linspace(0.02, 0.45, 200)
-    ax[2].plot(om_f, [lam_planar(o) for o in om_f], color="#1c2833", label="exact, flat")
-    ax[2].plot(om_f, [lam_cylinder(o) for o in om_f], color="#1c2833", ls="--", label="exact, circular")
-    ax[2].plot(SUPERSAT, [r1[o][2] for o in SUPERSAT], "o", color="#c0392b", ms=11, label="phase field, flat")
-    ax[2].plot(SUPERSAT, [r2[o][2] for o in SUPERSAT], "s", color="#2471a3", ms=11, label="phase field, circular")
+    ax[2].plot(om_f, [lam_planar(o) for o in om_f], color="#1c2833", lw=5, label="exact, flat")
+    ax[2].plot(om_f, [lam_cylinder(o) for o in om_f], color="#1c2833", ls="--", lw=5, label="exact, circular")
+    ax[2].plot(SUPERSAT, [r1[o][2] for o in SUPERSAT], "o", color="#c0392b", ms=14, label="phase field, flat")
+    ax[2].plot(SUPERSAT, [r2[o][2] for o in SUPERSAT], "s", color="#2471a3", ms=14, label="phase field, circular")
     ax[2].set_xlabel("supersaturation Ω"); ax[2].set_ylabel("growth constant λ")
     ax[2].set_title("growth constant")
-    ax[0].legend(loc="upper left"); ax[2].legend(loc="upper left")
+    ax[2].set_ylim(0, 2.0)
+    ax[0].legend(loc="upper left", fontsize=22); ax[2].legend(loc="upper left", fontsize=22)
     for a, l in zip(ax, "abc"):
         a.text(-0.14, 1.04, f"({l})", transform=a.transAxes, fontsize=21, fontweight="bold")
     fig.tight_layout()
@@ -246,17 +247,17 @@ def noise_kinetics(res):
     for cb, col in zip(NOISE, ["#b2182b", "#2166ac"]):
         t, L, frac, expo, _ = res[cb]
         w = t > 0
-        ax[0].loglog(t[w], L[w], color=col, label=f"c̄ = {cb:g}")
-        ax[1].semilogx(t[w], frac[w], color=col, label=f"c̄ = {cb:g}")
+        ax[0].loglog(t[w], L[w], color=col, lw=4.5, label=f"c̄ = {cb:g}")
+        ax[1].semilogx(t[w], frac[w], color=col, lw=4.5, label=f"c̄ = {cb:g}")
         ax[1].axhline(cb, color=col, ls=":", lw=2.4)
     ax[0].set_xlabel("time t"); ax[0].set_ylabel("domain size")
     ax[0].set_title("(a) domain size")
     ax[0].minorticks_off()
     ax[0].set_yticks([10, 20, 40, 60]); ax[0].set_yticklabels(["10", "20", "40", "60"])
-    ax[0].legend(loc="upper left")
+    ax[0].legend(loc="upper left", fontsize=20)
     ax[1].set_xlabel("time t"); ax[1].set_ylabel("precipitate fraction ⟨φ⟩")
     ax[1].set_title("(b) precipitate fraction, dotted: lever rule")
-    ax[1].set_ylim(0.3, 0.6); ax[1].legend(loc="upper right")
+    ax[1].set_ylim(0.3, 0.6); ax[1].legend(loc="upper right", fontsize=20)
     fig.tight_layout()
     savefig(fig, "fig8_coupled_noise_kinetics.png")
 
