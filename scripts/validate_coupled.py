@@ -215,18 +215,19 @@ def noise_snapshots(times=(0, 4, 200, 5000)):
     n = RUNN["nx"]
     fig, ax = plt.subplots(len(NOISE), len(times), figsize=(4.3 * len(times), 4.6 * len(NOISE) + 0.6))
     for r, cb in enumerate(NOISE):
-        fl = noise_frames(cb)
+        fl = noise_frames(cb, "p")
         for k, T in enumerate(times):
             f = min(fl, key=lambda x: abs(step(x) * DT - T))
             T = step(f) * DT
-            im = ax[r, k].imshow(np.fromfile(f).reshape(n, n).T, origin="lower", cmap=CMAP, vmin=0, vmax=1)
+            im = ax[r, k].imshow(np.fromfile(f).reshape(n, n).T, origin="lower", cmap=PHASE, vmin=0, vmax=1)
             ax[r, k].set_xticks([]); ax[r, k].set_yticks([]); ax[r, k].grid(False)
             ax[r, k].set_title(("initial noise" if T == 0 else f"t = {T:g}"), fontsize=21)
         ax[r, 0].set_ylabel(f"c̄ = {cb:g}", fontsize=23, fontweight="bold")
     fig.subplots_adjust(left=0.05, right=0.9, wspace=0.05, hspace=0.18, top=0.93, bottom=0.03)
     cax = fig.add_axes([0.915, 0.15, 0.015, 0.7])
     cb_ = fig.colorbar(im, cax=cax, ticks=[0, 0.5, 1])
-    cb_.set_label("composition c", fontsize=21)
+    cb_.ax.set_yticklabels(["0 matrix", "0.5 interface", "1 precipitate"], fontsize=18)
+    cax.set_title("φ", fontsize=24, fontweight="bold", pad=14)
     savefig(fig, "fig7_coupled_noise.png")
 
 
