@@ -14,7 +14,7 @@ phase field + crystal plasticity.
 
 | Cahn–Hilliard (conserved) | Allen–Cahn (non-conserved) |
 |:---:|:---:|
-| <img src="docs/figures/spinodal.gif?v=7" width="320"> | <img src="docs/figures/allen_cahn.gif?v=7" width="320"> |
+| <img src="docs/figures/spinodal.gif?v=8" width="320"> | <img src="docs/figures/allen_cahn.gif?v=8" width="320"> |
 | Spinodal decomposition: the two phases stay 50/50 and coarsen slowly. | Domain coarsening: domains grow and merge freely until two flat stripes remain. |
 
 <p align="center"><em>Both start from the same initial state on a 256 × 256 grid: a uniform mixture c = 0.5 plus
@@ -104,7 +104,7 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ### Microstructures
 
-<p align="center"><img src="docs/figures/fig5_microstructures.png?v=10" width="100%"></p>
+<p align="center"><img src="docs/figures/fig5_microstructures.png?v=11" width="100%"></p>
 
 - Both start from c = 0.5 plus random noise of ±0.001; the first column is the moment
   the pattern becomes visible.

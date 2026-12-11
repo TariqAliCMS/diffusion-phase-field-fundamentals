@@ -142,7 +142,7 @@ def microstructures(ch, ac):
     fig, axes = plt.subplots(2, 4, figsize=(14, 8.0))
     for r, (title, snaps) in enumerate(rows):
         for a, (s, c) in zip(axes[r], snaps):
-            im = a.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
+            im = a.imshow(c.T, origin="lower", cmap="RdYlBu_r", vmin=0, vmax=1, interpolation="bilinear")
             a.set_title(f"t = {s * DT:g}", fontsize=21)
             a.set_xticks([]); a.set_yticks([]); a.grid(False)
         axes[r][1].text(1.03, 1.2, title, transform=axes[r][1].transAxes, ha="center", fontsize=22)
@@ -169,14 +169,19 @@ def gif(snaps, name, nframes=100):
     frames = []
     for st, c in [snaps[k] for k in idx]:
         fig, ax = plt.subplots(figsize=(4.0, 4.45))
-        ax.imshow(c.T, origin="lower", cmap="RdBu_r", vmin=0, vmax=1, interpolation="bilinear")
+        ax.imshow(c.T, origin="lower", cmap="RdYlBu_r", vmin=0, vmax=1, interpolation="bilinear")
         ax.set_title(f"t = {st * DT:g}", fontsize=22)
         ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
         fig.subplots_adjust(left=0.02, right=0.98, bottom=0.02, top=0.88)
         fig.canvas.draw()
         frames.append(Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()))
         plt.close(fig)
-    pal = frames[-1].quantize(colors=255, method=Image.Quantize.MEDIANCUT)
+    pick = [frames[k] for k in np.linspace(0, len(frames) - 1, 6).astype(int)]
+    w, h = pick[0].size
+    mosaic = Image.new("RGB", (w * len(pick), h))
+    for i, f in enumerate(pick):
+        mosaic.paste(f, (i * w, 0))
+    pal = mosaic.quantize(colors=255, method=Image.Quantize.MEDIANCUT)
     q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
     out = os.path.join(FIGS, name)
     q[0].save(out, save_all=True, append_images=q[1:], duration=[90] * (len(q) - 1) + [1500], loop=0)
