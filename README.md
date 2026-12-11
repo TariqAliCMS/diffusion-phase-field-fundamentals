@@ -192,7 +192,7 @@ between 0 and 1, for two mean compositions.
   uniform state is metastable: a precipitate needs a nucleus to start, which is why the growth
   tests above begin from a seed.
 
-<p align="center"><img src="docs/figures/fig8_coupled_noise_kinetics.png?v=1" width="100%"></p>
+<p align="center"><img src="docs/figures/fig8_coupled_noise_kinetics.png?v=2" width="100%"></p>
 
 | c̄ | matrix c | precipitate c | lever rule (c̄ − c_m)/(c_p − c_m) | simulated fraction ⟨φ⟩ |
 |---|---|---|---|---|
