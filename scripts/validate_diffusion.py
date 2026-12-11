@@ -2,7 +2,7 @@
 
     python scripts/validate_diffusion.py      (~20 s)
 
-Figures:  docs/figures/fig1_diffusion_profiles.png, fig2_diffusion_convergence.png
+Figure:   docs/figures/fig1_diffusion_profiles.png
 Data:     results/diffusion_*.csv
 """
 import os
@@ -73,48 +73,18 @@ def profiles():
 
 
 def convergence():
-    """Error vs grid spacing (space) and vs time step (time) on the sine problem."""
-    fig, ax = plt.subplots(1, 2, figsize=(11, 6.2))
     rows = []
     Ds, T, Lbox = 0.5, 20.0, 64.0
-    # space: dt = 0.2 dx^2 / D, so time error is negligible for explicit/CN
-    dxs = [2.0, 1.0, 0.5, 0.25, 0.125]
     for m in ("explicit", "implicit", "cn"):
-        errs = []
-        for dx in dxs:
+        for dx in [2.0, 1.0, 0.5, 0.25, 0.125]:
             dt = 0.2 * dx * dx / Ds
             err, *_ = diffusion(m, "sine", int(Lbox / dx), dx, dt, T, Ds)
-            errs.append(err); rows.append(("space", m, dx, dt, f"{err:.3e}"))
-        ax[0].loglog(dxs, errs, "o-", color=COLORS[m], label=LABELS[m])
-    ref = np.array(dxs)
-    ax[0].loglog(ref, 3e-5 * ref ** 2, "k--", lw=2, label="slope 2")
-    ax[0].set_xticks(dxs); ax[0].set_xticklabels([f"{d:g}" for d in dxs])
-    ax[0].minorticks_off()
-    ax[0].set_xlabel("grid spacing Δx"); ax[0].set_ylabel("max error")
-    ax[0].set_title("(a) Space: 2nd order")
-    ax[0].legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
-    # time: very fine grid (dx = 1/64) so the spatial error stays below the time error
-    dts = [4.0, 2.0, 1.0, 0.5, 0.25]
-    for m, ls, mk in (("implicit", "-", "o"), ("spectral", "--", "s"), ("cn", "-", "o")):
-        errs = []
-        for dt in dts:
+            rows.append(("space", m, dx, dt, f"{err:.3e}"))
+    for m in ("implicit", "spectral", "cn"):
+        for dt in [4.0, 2.0, 1.0, 0.5, 0.25]:
             err, *_ = diffusion(m, "sine", 4096, 1 / 64, dt, T, Ds)
-            errs.append(err); rows.append(("time", m, 1 / 64, dt, f"{err:.3e}"))
-        ax[1].loglog(dts, errs, ls, marker=mk, color=COLORS[m],
-                     mfc="white" if m == "spectral" else COLORS[m],
-                     label=LABELS[m] + (" (= implicit)" if m == "spectral" else ""))
-    ref = np.array(dts)
-    ax[1].loglog(ref, 1.0e-3 * ref, "k--", lw=2, label="slope 1")
-    ax[1].loglog(ref, 2.0e-6 * ref ** 2, "k:", lw=2.4, label="slope 2")
-    ax[1].set_xticks(dts); ax[1].set_xticklabels([f"{d:g}" for d in dts])
-    ax[1].minorticks_off()
-    ax[1].set_xlabel("time step Δt"); ax[1].set_ylabel("max error")
-    ax[1].set_title("(b) Time: 1st and 2nd order")
-    ax[1].legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
-    fig.tight_layout()
-    savefig(fig, "fig2_diffusion_convergence.png")
+            rows.append(("time", m, 1 / 64, dt, f"{err:.3e}"))
     write_csv("diffusion_convergence.csv", ["study", "method", "dx", "dt", "max_abs_error"], rows)
-    # observed orders
     for study, key in (("space", 2), ("time", 3)):
         for m in ("explicit", "implicit", "cn", "spectral"):
             r = [(float(x[key]), float(x[4])) for x in rows if x[0] == study and x[1] == m]

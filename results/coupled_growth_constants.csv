@@ -1,0 +1,5 @@
+supersaturation,lambda_flat_exact,lambda_flat_phasefield,flat_error_percent,lambda_circular_exact,lambda_circular_phasefield,circular_error_percent,max_solute_drift
+0.1,0.1206,0.1206,-0.02,0.3692,0.3235,-12.39,1.2e-15
+0.2,0.2598,0.2597,-0.01,0.6286,0.6138,-2.37,1.3e-15
+0.3,0.4233,0.4232,-0.02,0.8982,0.8942,-0.45,3.3e-16
+0.4,0.6203,0.6201,-0.03,1.2012,1.2056,+0.36,1.1e-15

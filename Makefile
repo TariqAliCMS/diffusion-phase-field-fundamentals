@@ -2,7 +2,7 @@ CC     ?= gcc
 CFLAGS ?= -O2 -Wall
 LIBS   := -lfftw3 -lm
 
-all: bin/diffusion1d bin/phasefield
+all: bin/diffusion1d bin/phasefield bin/coupled_ac_ch
 
 bin/%: src/%.c
 	@mkdir -p bin
@@ -13,8 +13,7 @@ clean:
 
 .PHONY: all clean
 
-# Rebuild every figure in docs/figures and every file in results/ (~3 min)
 validate: all
-	cd scripts && python3 validate_diffusion.py && python3 validate_phasefield.py
+	cd scripts && python3 validate_diffusion.py && python3 validate_phasefield.py && python3 validate_coupled.py
 
 .PHONY: validate

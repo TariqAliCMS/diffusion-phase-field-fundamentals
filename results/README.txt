@@ -12,4 +12,6 @@ allen_cahn_interface.csv       Equilibrium interface profile: phase field vs. ta
 allen_cahn_circle.csv          R^2 of a shrinking circle vs. time: phase field vs. R0^2 - 4t
 cahn_hilliard_growth_rate.csv  Growth rate of 9 Fourier modes: phase field vs. M k^2 (1 - 2 kappa k^2)
 cahn_hilliard_coarsening.csv   Domain size and mean composition vs. time (256 x 256 spinodal run)
+coupled_growth_constants.csv    Growth constant lambda, flat (Zener) and circular (Frank): exact vs phase field
+coupled_growth_history.csv      Interface advance (flat) or radius (circular) vs time, each supersaturation
 microstructure_snapshots.npz   All 2D snapshots of both runs (ch_c, ac_c, uint8, c = value/255)
