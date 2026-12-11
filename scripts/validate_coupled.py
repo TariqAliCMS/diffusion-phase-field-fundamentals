@@ -152,7 +152,7 @@ def figure(r1, r2):
     savefig(fig, "fig6_coupled_growth.png")
 
 
-def movie(half=230, size=300, gap=10, band=60, nframes=31):
+def movie(half=230, size=300, gap=10, band=60, foot=78, nframes=31):
     n = RUN2D["nx"]
     m = n // 2
     files = [frames(rundir("2d", om), "p") for om in SUPERSAT]
@@ -164,14 +164,25 @@ def movie(half=230, size=300, gap=10, band=60, nframes=31):
     fig.canvas.draw()
     head = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy())
     plt.close(fig)
+    fig = plt.figure(figsize=(width / 100, foot / 100), dpi=100)
+    cax = fig.add_axes([0.3, 0.55, 0.4, 0.25])
+    cbar = fig.colorbar(matplotlib.cm.ScalarMappable(cmap=PHASE), cax=cax, orientation="horizontal",
+                        ticks=[0, 0.5, 1])
+    cbar.ax.set_xticklabels(["0  matrix", "0.5  interface", "1  precipitate"], fontsize=15)
+    cbar.outline.set_linewidth(1.2)
+    fig.text(0.285, 0.66, "φ", ha="right", va="center", fontsize=20, fontweight="bold")
+    fig.canvas.draw()
+    legend = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy())
+    plt.close(fig)
     imgs = []
     for k in range(nframes):
-        canvas = Image.new("RGB", (width, size + band), "white")
+        canvas = Image.new("RGB", (width, band + size + foot), "white")
         canvas.paste(head, (0, 0))
+        canvas.paste(legend, (0, band + size))
         for i, fl in enumerate(files):
             c = np.fromfile(fl[round(k * (len(fl) - 1) / (nframes - 1))]).reshape(n, n)
             c = c[m - half:m + half, m - half:m + half].T[::-1]
-            rgb = (CMAP(np.clip(c, 0, 1))[..., :3] * 255).astype(np.uint8)
+            rgb = (PHASE(np.clip(c, 0, 1))[..., :3] * 255).astype(np.uint8)
             canvas.paste(Image.fromarray(rgb).resize((size, size), Image.LANCZOS), (i * (size + gap), band))
         imgs.append(canvas)
     pal = imgs[-1].quantize(colors=255, method=Image.Quantize.MEDIANCUT)

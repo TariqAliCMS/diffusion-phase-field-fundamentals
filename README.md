@@ -122,8 +122,8 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ## 3. Coupled Allen–Cahn + Cahn–Hilliard: precipitate growth
 
-<p align="center"><img src="docs/figures/coupled_growth.gif?v=2" width="100%"></p>
-<p align="center"><em>Phase field φ (blue: matrix, φ = 0; red: precipitate, φ = 1) of a precipitate
+<p align="center"><img src="docs/figures/coupled_growth.gif?v=3" width="100%"></p>
+<p align="center"><em>Phase field φ (yellow: matrix, black: interface, red: precipitate) of a precipitate
 growing from a seed of radius 10 in a supersaturated matrix, for four supersaturations Ω.</em></p>
 
 Two fields are solved together: the composition c (conserved, Cahn–Hilliard) and an order
