@@ -187,7 +187,7 @@ def movie(half=230, size=300, gap=10, band=60, foot=78, nframes=31):
         imgs.append(canvas)
     pal = imgs[-1].quantize(colors=255, method=Image.Quantize.MEDIANCUT)
     q = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in imgs]
-    out = os.path.join(FIGS, "coupled_growth.gif")
+    out = os.path.join(FIGS, "precipitate_growth_phase.gif")
     q[0].save(out, save_all=True, append_images=q[1:], duration=[160] * (len(q) - 1) + [1800], loop=0)
     print("wrote", os.path.relpath(out, os.path.dirname(FIGS)))
 
