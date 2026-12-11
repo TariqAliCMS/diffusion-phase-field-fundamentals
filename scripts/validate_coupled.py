@@ -152,7 +152,7 @@ def figure(r1, r2):
 def movie(half=230, size=300, gap=10, band=60, nframes=31):
     n = RUN2D["nx"]
     m = n // 2
-    files = [frames(rundir("2d", om), "c") for om in SUPERSAT]
+    files = [frames(rundir("2d", om), "p") for om in SUPERSAT]
     width = len(SUPERSAT) * size + (len(SUPERSAT) - 1) * gap
     fig = plt.figure(figsize=(width / 100, band / 100), dpi=100)
     for i, om in enumerate(SUPERSAT):
@@ -249,7 +249,7 @@ def noise_kinetics(res):
 
 def noise_movie(size=360, gap=10, band=60, nframes=50):
     n = RUNN["nx"]
-    files = [noise_frames(cb) for cb in NOISE]
+    files = [noise_frames(cb, "p") for cb in NOISE]
     width = len(NOISE) * size + (len(NOISE) - 1) * gap
     fig = plt.figure(figsize=(width / 100, band / 100), dpi=100)
     for i, cb in enumerate(NOISE):

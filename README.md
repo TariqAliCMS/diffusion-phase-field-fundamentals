@@ -122,10 +122,9 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ## 3. Coupled Allen–Cahn + Cahn–Hilliard: precipitate growth
 
-<p align="center"><img src="docs/figures/coupled_growth.gif?v=1" width="100%"></p>
-<p align="center"><em>Composition around a growing precipitate (red, c = 1) in a supersaturated
-matrix, for four supersaturations Ω. Each precipitate drains solute from a dark-blue depleted
-zone around it.</em></p>
+<p align="center"><img src="docs/figures/coupled_growth.gif?v=2" width="100%"></p>
+<p align="center"><em>Phase field φ (blue: matrix, φ = 0; red: precipitate, φ = 1) of a precipitate
+growing from a seed of radius 10 in a supersaturated matrix, for four supersaturations Ω.</em></p>
 
 Two fields are solved together: the composition c (conserved, Cahn–Hilliard) and an order
 parameter φ that marks the phase (non-conserved, Allen–Cahn, φ = 0 matrix, φ = 1 precipitate):
@@ -175,9 +174,10 @@ phase compositions with equal chemical potential; the KKS model with elasticity 
 
 ### From random noise to the final microstructure
 
-<p align="center"><img src="docs/figures/coupled_noise.gif?v=1" width="80%"></p>
-<p align="center"><em>Composition from a random initial state to t = 5000 on a 512 × 512 grid.
-The frames are spaced logarithmically in time, so the onset at t ≈ 1–5 is visible.</em></p>
+<p align="center"><img src="docs/figures/coupled_noise.gif?v=2" width="80%"></p>
+<p align="center"><em>Phase field φ (blue: matrix, red: precipitate) from a random initial state to
+t = 5000 on a 512 × 512 grid. The frames are spaced logarithmically in time, so the onset at
+t ≈ 1–5 is visible. The composition at the same times is shown in the figure below.</em></p>
 
 The same model, now started from noise: c = c̄ ± 0.05 at random and φ uniformly random
 between 0 and 1, for two mean compositions.
