@@ -174,8 +174,8 @@ phase compositions with equal chemical potential; the KKS model with elasticity 
 
 ### From random noise to the final microstructure
 
-<p align="center"><img src="docs/figures/coupled_noise.gif?v=2" width="80%"></p>
-<p align="center"><em>Phase field φ (blue: matrix, red: precipitate) from a random initial state to
+<p align="center"><img src="docs/figures/coupled_noise.gif?v=3" width="80%"></p>
+<p align="center"><em>Phase field φ (yellow: matrix, black: interface, red: precipitate) from a random initial state to
 t = 5000 on a 512 × 512 grid. The frames are spaced logarithmically in time, so the onset at
 t ≈ 1–5 is visible. The composition at the same times is shown in the figure below.</em></p>
 
