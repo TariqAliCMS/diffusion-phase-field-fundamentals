@@ -28,7 +28,7 @@ plt.rcParams.update({"font.size": 19, "axes.titlesize": 19, "axes.labelsize": 19
                      "legend.fontsize": 16, "lines.linewidth": 3.4, "lines.markersize": 7,
                      "axes.linewidth": 1.6, "xtick.major.width": 1.5, "ytick.major.width": 1.5,
                      "xtick.major.size": 6, "ytick.major.size": 6, "lines.markeredgewidth": 1.8,
-                     "axes.grid": True, "savefig.dpi": 300, "legend.frameon": False})
+                     "axes.grid": False, "savefig.dpi": 300, "legend.frameon": False})
 
 
 def diffusion(method, problem, nx, dx, dt, tend, D, out=None):
