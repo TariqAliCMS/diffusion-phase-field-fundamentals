@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 from scipy.optimize import brentq
 from scipy.special import erfc, exp1
 
@@ -15,8 +15,15 @@ D = 2.0
 DX, DT = 0.5, 0.05
 RUN1D = dict(nx=16384, ny=1, nsteps=400000, nout=4000, r0=10.0)
 RUN2D = dict(nx=1024, ny=1024, nsteps=30000, nout=1000, r0=10.0)
+NOISE = [0.5, 0.45]
+RUNN = dict(nx=512, ny=512, nsteps=100000, nout=500, noise=0.05)
+EARLY = dict(nsteps=200, nout=5)
 COLORS = ["#2166ac", "#67a9cf", "#ef8a62", "#b2182b"]
 CMAP = plt.get_cmap("RdYlBu_r")
+try:
+    FONT = ImageFont.truetype("DejaVuSans-Bold.ttf", 22)
+except OSError:
+    FONT = ImageFont.load_default()
 
 
 def lam_planar(om):
@@ -28,7 +35,7 @@ def lam_cylinder(om):
 
 
 def rundir(geom, om):
-    return os.path.join(RUNS, f"coupled_{geom}_{om:.1f}")
+    return os.path.join(RUNS, f"coupled_{geom}_{om:g}" if geom == "random" else f"coupled_{geom}_{om:.1f}")
 
 
 def launch():
@@ -45,6 +52,22 @@ def launch():
                 os.remove(f)
             args = [os.path.join(BIN, "coupled_ac_ch"), init, str(p["nx"]), str(p["ny"]), repr(DX),
                     repr(DT), str(p["nsteps"]), str(p["nout"]), d, repr(p["r0"]), repr(om)]
+            procs.append(subprocess.Popen(args))
+    for cb in NOISE:
+        d = rundir("random", cb)
+        os.makedirs(d, exist_ok=True)
+        if os.path.exists(os.path.join(d, f"p_{RUNN['nsteps']:08d}.bin")):
+            args = None
+        else:
+            args = [os.path.join(BIN, "coupled_ac_ch"), "random", str(RUNN["nx"]), str(RUNN["ny"]), repr(DX),
+                    repr(DT), str(RUNN["nsteps"]), str(RUNN["nout"]), d, repr(RUNN["noise"]), repr(cb)]
+        if args:
+            procs.append(subprocess.Popen(args))
+        de = d + "_early"
+        if not os.path.exists(os.path.join(de, f"p_{EARLY['nsteps']:08d}.bin")):
+            os.makedirs(de, exist_ok=True)
+            args = [os.path.join(BIN, "coupled_ac_ch"), "random", str(RUNN["nx"]), str(RUNN["ny"]), repr(DX),
+                    repr(DT), str(EARLY["nsteps"]), str(EARLY["nout"]), de, repr(RUNN["noise"]), repr(cb)]
             procs.append(subprocess.Popen(args))
     for pr in procs:
         pr.wait()
@@ -155,6 +178,105 @@ def movie(half=230, size=300, gap=10, band=60, nframes=31):
     print("wrote", os.path.relpath(out, os.path.dirname(FIGS)))
 
 
+def length_scale(c):
+    n = c.shape[0]
+    S = np.abs(np.fft.fft2(c - c.mean())) ** 2
+    k = 2 * np.pi * np.fft.fftfreq(n, DX)
+    K = np.sqrt(k[:, None] ** 2 + k[None, :] ** 2)
+    S[0, 0] = 0
+    return 2 * np.pi * S.sum() / (K * S).sum()
+
+
+def analyse_noise(cb):
+    d, n = rundir("random", cb), RUNN["nx"]
+    t, L, frac, mass = [], [], [], []
+    for fp, fc in zip(frames(d, "p"), frames(d, "c")):
+        c = np.fromfile(fc).reshape(n, n)
+        t.append(step(fp) * DT)
+        L.append(length_scale(c))
+        frac.append(np.clip(np.fromfile(fp), 0, 1).mean())
+        mass.append(c.mean())
+    t, L, frac, mass = map(np.array, (t, L, frac, mass))
+    w = t >= 500
+    expo = np.polyfit(np.log(t[w]), np.log(L[w]), 1)[0]
+    return t, L, frac, expo, np.abs(mass - mass[0]).max()
+
+
+def noise_frames(cb, tag="c"):
+    early = [f for f in frames(rundir("random", cb) + "_early", tag)]
+    t_early = step(early[-1])
+    return early + [f for f in frames(rundir("random", cb), tag) if step(f) > t_early]
+
+
+def noise_snapshots(times=(0, 4, 200, 5000)):
+    n = RUNN["nx"]
+    fig, ax = plt.subplots(len(NOISE), len(times), figsize=(4.3 * len(times), 4.6 * len(NOISE) + 0.6))
+    for r, cb in enumerate(NOISE):
+        fl = noise_frames(cb)
+        for k, T in enumerate(times):
+            f = min(fl, key=lambda x: abs(step(x) * DT - T))
+            T = step(f) * DT
+            im = ax[r, k].imshow(np.fromfile(f).reshape(n, n).T, origin="lower", cmap=CMAP, vmin=0, vmax=1)
+            ax[r, k].set_xticks([]); ax[r, k].set_yticks([]); ax[r, k].grid(False)
+            ax[r, k].set_title(("initial noise" if T == 0 else f"t = {T:g}"), fontsize=21)
+        ax[r, 0].set_ylabel(f"c̄ = {cb:g}", fontsize=23, fontweight="bold")
+    fig.subplots_adjust(left=0.05, right=0.9, wspace=0.05, hspace=0.18, top=0.93, bottom=0.03)
+    cax = fig.add_axes([0.915, 0.15, 0.015, 0.7])
+    cb_ = fig.colorbar(im, cax=cax, ticks=[0, 0.5, 1])
+    cb_.set_label("composition c", fontsize=21)
+    savefig(fig, "fig7_coupled_noise.png")
+
+
+def noise_kinetics(res):
+    fig, ax = plt.subplots(1, 2, figsize=(15, 6.2))
+    for cb, col in zip(NOISE, ["#b2182b", "#2166ac"]):
+        t, L, frac, expo, _ = res[cb]
+        w = t > 0
+        ax[0].loglog(t[w], L[w], color=col, label=f"c̄ = {cb:g}")
+        ax[1].semilogx(t[w], frac[w], color=col, label=f"c̄ = {cb:g}")
+        ax[1].axhline(cb, color=col, ls=":", lw=2.4)
+    ax[0].set_xlabel("time t"); ax[0].set_ylabel("domain size")
+    ax[0].set_title("(a) domain size")
+    ax[0].minorticks_off(); ax[0].legend(loc="upper left")
+    ax[1].set_xlabel("time t"); ax[1].set_ylabel("precipitate fraction ⟨φ⟩")
+    ax[1].set_title("(b) precipitate fraction, dotted: lever rule")
+    ax[1].set_ylim(0.3, 0.6); ax[1].legend(loc="upper right")
+    fig.tight_layout()
+    savefig(fig, "fig8_coupled_noise_kinetics.png")
+
+
+def noise_movie(size=360, gap=10, band=60, nframes=50):
+    n = RUNN["nx"]
+    files = [noise_frames(cb) for cb in NOISE]
+    width = len(NOISE) * size + (len(NOISE) - 1) * gap
+    fig = plt.figure(figsize=(width / 100, band / 100), dpi=100)
+    for i, cb in enumerate(NOISE):
+        fig.text((i * (size + gap) + size / 2) / width, 0.45, f"c̄ = {cb:g}", ha="center",
+                 va="center", fontsize=20, fontweight="bold")
+    fig.canvas.draw()
+    head = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy())
+    plt.close(fig)
+    tt = np.array([step(f) * DT for f in files[0]])
+    targets = np.concatenate([[0], np.geomspace(0.5, tt[-1], nframes - 1)])
+    idx = sorted({int(np.argmin(np.abs(tt - T))) for T in targets})
+    imgs = []
+    for k in idx:
+        canvas = Image.new("RGB", (width, size + band), "white")
+        canvas.paste(head, (0, 0))
+        for i, fl in enumerate(files):
+            c = np.fromfile(fl[k]).reshape(n, n).T[::-1]
+            rgb = (CMAP(np.clip(c, 0, 1))[..., :3] * 255).astype(np.uint8)
+            canvas.paste(Image.fromarray(rgb).resize((size, size), Image.LANCZOS), (i * (size + gap), band))
+        ImageDraw.Draw(canvas).text((width - 8, size + band - 8), f"t = {tt[k]:g}", fill="black",
+                                    anchor="rb", font=FONT)
+        imgs.append(canvas)
+    pal = imgs[-1].quantize(colors=255, method=Image.Quantize.MEDIANCUT)
+    q = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in imgs]
+    out = os.path.join(FIGS, "coupled_noise.gif")
+    q[0].save(out, save_all=True, append_images=q[1:], duration=[160] * (len(q) - 1) + [1800], loop=0)
+    print("wrote", os.path.relpath(out, os.path.dirname(FIGS)))
+
+
 if __name__ == "__main__":
     launch()
     r1 = {om: analyse_1d(om) for om in SUPERSAT}
@@ -180,3 +302,13 @@ if __name__ == "__main__":
                                              "interface_advance_or_radius"], hist)
     figure(r1, r2)
     movie()
+    rn = {cb: analyse_noise(cb) for cb in NOISE}
+    rows = []
+    for cb in NOISE:
+        t, L, frac, expo, drift = rn[cb]
+        print(f"noise c_mean {cb}: exponent {expo:.3f}, final fraction {frac[-1]:.4f} (lever {cb}), drift {drift:.1e}")
+        rows += [[cb, f"{a:g}", f"{b:.4f}", f"{f:.5f}"] for a, b, f in zip(t, L, frac)]
+    write_csv("coupled_noise_coarsening.csv", ["mean_composition", "time", "domain_size", "precipitate_fraction"], rows)
+    noise_snapshots()
+    noise_kinetics(rn)
+    noise_movie()

@@ -20,8 +20,8 @@ static void dump(const char *dir, const char *tag, long step, const double *a, i
 int main(int argc, char **argv)
 {
     if (argc < 11) {
-        fprintf(stderr, "usage: %s <slab|circle> <nx> <ny> <dx> <dt> <nsteps> <nout> <outdir> "
-                        "<r0> <c_matrix>\n", argv[0]);
+        fprintf(stderr, "usage: %s <slab|circle|random> <nx> <ny> <dx> <dt> <nsteps> <nout> <outdir> "
+                        "<r0|noise> <c_matrix|c_mean>\n", argv[0]);
         return 1;
     }
     const char *init = argv[1];
@@ -50,10 +50,16 @@ int main(int argc, char **argv)
             k2[i * ny + j] = kx * kx + ky * ky;
         }
 
+    srand(12345);
     for (int i = 0; i < nx; i++)
         for (int j = 0; j < ny; j++) {
             double x = (i + 0.5) * dx - 0.5 * Lx, y = (j + 0.5) * dx - 0.5 * Ly;
             int in;
+            if (strcmp(init, "random") == 0) {
+                c[i * ny + j] = cm + r0 * (2.0 * rand() / (double) RAND_MAX - 1.0);
+                p[i * ny + j] = rand() / (double) RAND_MAX;
+                continue;
+            }
             if (strcmp(init, "slab") == 0) in = fabs(x) < r0;
             else if (strcmp(init, "circle") == 0) in = hypot(x, y) < r0;
             else { fprintf(stderr, "unknown init %s\n", init); return 1; }

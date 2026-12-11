@@ -14,4 +14,5 @@ cahn_hilliard_growth_rate.csv  Growth rate of 9 Fourier modes: phase field vs. M
 cahn_hilliard_coarsening.csv   Domain size and mean composition vs. time (256 x 256 spinodal run)
 coupled_growth_constants.csv    Growth constant lambda, flat (Zener) and circular (Frank): exact vs phase field
 coupled_growth_history.csv      Interface advance (flat) or radius (circular) vs time, each supersaturation
+coupled_noise_coarsening.csv    Random-noise start (c_mean 0.5, 0.45): domain size and precipitate fraction vs time
 microstructure_snapshots.npz   All 2D snapshots of both runs (ch_c, ac_c, uint8, c = value/255)
