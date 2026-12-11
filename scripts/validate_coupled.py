@@ -261,39 +261,44 @@ def noise_movie(size=360, gap=10, band=60, foot=78, nframes=50):
     fig.canvas.draw()
     head = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy())
     plt.close(fig)
-    fig = plt.figure(figsize=(width / 100, foot / 100), dpi=100)
-    cax = fig.add_axes([0.2, 0.55, 0.6, 0.25])
-    cbar = fig.colorbar(matplotlib.cm.ScalarMappable(cmap=PHASE), cax=cax, orientation="horizontal",
-                        ticks=[0, 0.5, 1])
-    cbar.ax.set_xticklabels(["0  matrix", "0.5  interface", "1  precipitate"], fontsize=15)
-    cbar.outline.set_linewidth(1.2)
-    fig.text(0.18, 0.66, "φ", ha="right", va="center", fontsize=20, fontweight="bold")
-    fig.canvas.draw()
-    legend = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy())
-    plt.close(fig)
+    def bar(cmap):
+        fig = plt.figure(figsize=(width / 100, foot / 100), dpi=100)
+        cax = fig.add_axes([0.2, 0.55, 0.6, 0.25])
+        cbar = fig.colorbar(matplotlib.cm.ScalarMappable(cmap=cmap), cax=cax, orientation="horizontal",
+                            ticks=[0, 0.5, 1])
+        cbar.ax.set_xticklabels(["0  matrix", "0.5  interface", "1  precipitate"], fontsize=15)
+        cbar.outline.set_linewidth(1.2)
+        fig.text(0.18, 0.66, "φ", ha="right", va="center", fontsize=20, fontweight="bold")
+        fig.canvas.draw()
+        img = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy())
+        plt.close(fig)
+        return img
+    legends = {id(CMAP): bar(CMAP), id(PHASE): bar(PHASE)}
     tt = np.array([step(f) * DT for f in files[0]])
     targets = np.concatenate([[0], np.geomspace(0.5, tt[-1], nframes - 1)])
     idx = sorted({int(np.argmin(np.abs(tt - T))) for T in targets})
     imgs = []
     for k in idx:
+        cmap = PHASE if k == idx[-1] else CMAP
         canvas = Image.new("RGB", (width, band + size + foot), "white")
         canvas.paste(head, (0, 0))
-        canvas.paste(legend, (0, band + size))
+        canvas.paste(legends[id(cmap)], (0, band + size))
         for i, fl in enumerate(files):
             c = np.fromfile(fl[k]).reshape(n, n).T[::-1]
-            rgb = (PHASE(np.clip(c, 0, 1))[..., :3] * 255).astype(np.uint8)
+            rgb = (cmap(np.clip(c, 0, 1))[..., :3] * 255).astype(np.uint8)
             canvas.paste(Image.fromarray(rgb).resize((size, size), Image.LANCZOS), (i * (size + gap), band))
         ImageDraw.Draw(canvas).text((width - 4, band + size + 4), f"t = {tt[k]:g}", fill="black",
                                     anchor="rt", font=FONT)
         imgs.append(canvas)
-    pick = [imgs[j] for j in np.linspace(0, len(imgs) - 1, 6).astype(int)]
+    pick = [imgs[j] for j in np.linspace(0, len(imgs) - 2, 6).astype(int)]
     mosaic = Image.new("RGB", (width * len(pick), imgs[0].size[1]))
     for j, im in enumerate(pick):
         mosaic.paste(im, (j * width, 0))
     pal = mosaic.quantize(colors=255, method=Image.Quantize.MEDIANCUT)
-    q = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in imgs]
+    q = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in imgs[:-1]]
+    q.append(imgs[-1].quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
     out = os.path.join(FIGS, "coupled_noise.gif")
-    q[0].save(out, save_all=True, append_images=q[1:], duration=[160] * (len(q) - 1) + [1800], loop=0)
+    q[0].save(out, save_all=True, append_images=q[1:], duration=[160] * (len(q) - 2) + [1200, 2500], loop=0)
     print("wrote", os.path.relpath(out, os.path.dirname(FIGS)))
 
 
