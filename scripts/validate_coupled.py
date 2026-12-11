@@ -279,7 +279,7 @@ def noise_movie(size=360, gap=10, band=60, foot=78, nframes=50):
     idx = sorted({int(np.argmin(np.abs(tt - T))) for T in targets})
     imgs = []
     for k in idx:
-        cmap = PHASE if k == idx[-1] else CMAP
+        cmap = PHASE
         canvas = Image.new("RGB", (width, band + size + foot), "white")
         canvas.paste(head, (0, 0))
         canvas.paste(legends[id(cmap)], (0, band + size))
