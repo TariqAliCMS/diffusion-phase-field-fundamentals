@@ -104,15 +104,12 @@ The stiff gradient term is treated implicitly and the double-well term explicitl
 
 ### Microstructures
 
-<p align="center"><img src="docs/figures/fig5_microstructures.png?v=13" width="100%"></p>
+<p align="center"><img src="docs/figures/fig5_microstructures.png?v=14" width="100%"></p>
 
-- Both start from c = 0.5 plus random noise of ±0.001; the first column is the moment
-  the pattern becomes visible.
+- Both start from c = 0.5 plus random noise of ±0.001; the first column is shortly after
+  the pattern reaches full contrast.
 - Colours: c ≈ 0 yellow, c ≈ 0.5 black, c ≈ 1 red, the same scale as every 2D result on this
   page, so interfaces show as black lines.
-- The **first column** (t = 65 and t = 9) is dark because the pattern has only just
-  appeared: c still lies between about 0.35 and 0.65, close to 0.5. One column later it has
-  grown to the full contrast, c ≈ 0 (yellow) and c ≈ 1 (red).
 - **Cahn–Hilliard** keeps the 50/50 composition (total c is conserved to 10⁻¹⁴), so
   the two phases form interpenetrating domains that slowly coarsen.
 - **Allen–Cahn** does not conserve c, so domains simply grow and merge until the box

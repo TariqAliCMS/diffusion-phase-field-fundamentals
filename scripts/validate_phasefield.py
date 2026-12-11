@@ -137,20 +137,20 @@ def cahn_hilliard_coarsening(ax, ch):
 
 def microstructures(ch, ac):
     pick = lambda snaps, times: [min(snaps, key=lambda s: abs(s[0] * DT - T)) for T in times]
-    rows = [("Cahn–Hilliard (conserved): spinodal decomposition", pick(ch, (65, 80, 300, 1000))),
-            ("Allen–Cahn (non-conserved): domain coarsening", pick(ac, (9, 12, 30, 300)))]
-    fig, axes = plt.subplots(2, 4, figsize=(14, 8.8))
+    rows = [("Cahn–Hilliard (conserved): spinodal decomposition", pick(ch, (80, 300, 1000))),
+            ("Allen–Cahn (non-conserved): domain coarsening", pick(ac, (12, 30, 300)))]
+    fig, axes = plt.subplots(2, 3, figsize=(10.5, 8.8))
     for r, (title, snaps) in enumerate(rows):
         for a, (s, c) in zip(axes[r], snaps):
             im = a.imshow(c.T, origin="lower", cmap=PHASE, vmin=0, vmax=1, interpolation="bilinear")
             a.set_title(f"t = {s * DT:g}", fontsize=21)
             a.set_xticks([]); a.set_yticks([]); a.grid(False)
-        axes[r][1].text(1.03, 1.2, title, transform=axes[r][1].transAxes, ha="center", fontsize=22)
+        axes[r][1].text(0.5, 1.2, title, transform=axes[r][1].transAxes, ha="center", fontsize=22)
     fig.subplots_adjust(hspace=0.36, wspace=0.05, right=0.99, left=0.01, bottom=0.14)
-    cax = fig.add_axes([0.27, 0.055, 0.5, 0.028])
+    cax = fig.add_axes([0.22, 0.055, 0.6, 0.028])
     cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[0, 0.5, 1])
     cb.ax.tick_params(labelsize=19)
-    fig.text(0.255, 0.069, "c", ha="right", va="center", fontsize=24, fontweight="bold")
+    fig.text(0.2, 0.069, "c", ha="right", va="center", fontsize=24, fontweight="bold")
     fig.savefig(os.path.join(FIGS, "fig5_microstructures.png"), dpi=170, bbox_inches="tight")
     plt.close(fig)
     print("wrote docs/figures/fig5_microstructures.png")
