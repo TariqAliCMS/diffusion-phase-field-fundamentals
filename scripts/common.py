@@ -25,7 +25,7 @@ LABELS = {"explicit": "explicit", "implicit": "implicit",
 
 plt.rcParams.update({"font.size": 19, "axes.titlesize": 19, "axes.labelsize": 19,
                      "xtick.labelsize": 17, "ytick.labelsize": 17,
-                     "legend.fontsize": 16, "lines.linewidth": 3.4, "lines.markersize": 7,
+                     "legend.fontsize": 19, "lines.linewidth": 4.5, "lines.markersize": 9,
                      "axes.linewidth": 1.6, "xtick.major.width": 1.5, "ytick.major.width": 1.5,
                      "xtick.major.size": 6, "ytick.major.size": 6, "lines.markeredgewidth": 1.8,
                      "axes.grid": False, "savefig.dpi": 300, "legend.frameon": False})

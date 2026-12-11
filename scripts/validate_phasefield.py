@@ -39,7 +39,9 @@ def allen_cahn():
     ax[0].plot(x[win] - x0, c[win], "o", mfc="white", mec="#c0392b", label="phase field")
     ax[0].set_xlabel("distance from interface"); ax[0].set_ylabel("c")
     ax[0].set_title(f"(a) Interface profile (error {err:.0e})")
-    ax[0].legend(loc="upper left")
+    ax[0].set_ylim(-0.05, 1.65)
+    ax[0].set_yticks([0, 0.5, 1])
+    ax[0].legend(loc="upper left", handlelength=1.6)
     write_csv("allen_cahn_interface.csv", ["x_minus_x0", "c_phase_field", "c_exact"],
               [(f"{a:.4f}", f"{b:.10f}", f"{0.5 * (1 + np.tanh(a / 2)):.10f}") for a, b in zip(x[win] - x0, c[win])])
 
@@ -122,7 +124,7 @@ def cahn_hilliard_coarsening(ax, ch):
     p = np.polyfit(np.log(t[sel]), np.log(L[sel]), 1)[0]
     ax.loglog(t[4::4], L[4::4], "o", mfc="white", mec="#2471a3", label="phase field")
     tt = np.array([200, t[-1]])
-    ax.loglog(tt, L[-1] * (tt / t[-1]) ** (1 / 3), "k--", lw=2.2, label="t^(1/3) theory")
+    ax.loglog(tt, L[-1] * (tt / t[-1]) ** (1 / 3), "k--", lw=3.5, label="t^(1/3) theory")
     ax.set_yticks([15, 20, 25, 30]); ax.set_yticklabels(["15", "20", "25", "30"])
     ax.minorticks_off()
     ax.set_xlabel("time t"); ax.set_ylabel("domain size")

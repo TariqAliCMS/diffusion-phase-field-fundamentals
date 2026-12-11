@@ -29,10 +29,10 @@ def profiles():
                        label=LABELS[m] if t == 10 else None)
         ax[0].plot(x[::10], ce[::10], "o", mfc="white", mec=COLORS["exact"],
                    label="exact (erfc)" if t == 10 else None)
-    ax[0].set_xlim(0, 60)
+    ax[0].set_xlim(0, 60); ax[0].set_ylim(-0.05, 1.85)
     ax[0].set_title("(a) Carburization, t = 10, 100, 400")
     ax[0].set_xlabel("x"); ax[0].set_ylabel("c")
-    ax[0].legend(loc="upper right")
+    ax[0].legend(loc="upper right", handlelength=1.8)
 
     # (b) sine decay, periodic: nx=128, dx=0.5, dt=0.05
     for t, ls in ((0, "-"), (20, "--"), (60, ":")):
@@ -43,10 +43,10 @@ def profiles():
         ax[1].plot(x, cn, ls, color=COLORS["spectral"], label=f"t = {t}")
         ax[1].plot(x[::4], ce[::4], "o", mfc="white", mec=COLORS["exact"],
                    label="exact" if t == 60 else None)
-    ax[1].set_xlim(0, 32); ax[1].set_ylim(-0.05, 1.55)
+    ax[1].set_xlim(0, 32); ax[1].set_ylim(-0.05, 1.75)
     ax[1].set_title("(b) Decay of a sine wave")
     ax[1].set_xlabel("x"); ax[1].set_ylabel("c")
-    ax[1].legend(ncol=2, loc="upper center", columnspacing=1.0)
+    ax[1].legend(ncol=2, loc="upper center", columnspacing=0.8, handlelength=1.6)
 
     # (c) explicit stability limit alpha = D dt / dx^2 = 1/2
     for dt, col, lw in ((0.126, COLORS["explicit"], 1.6), (0.124, COLORS["cn"], 4.0)):
@@ -54,10 +54,10 @@ def profiles():
         err, x, cn, ce = diffusion("explicit", "carburize", 200, 0.5, dt, 60, D, f"{tmp}/p.txt")
         ax[2].plot(x, cn, "-", lw=lw, color=col, label=f"α = {a:.3f} ({'stable' if a < 0.5 else 'unstable'})")
     ax[2].plot(x[::7], ce[::7], "o", mfc="white", mec=COLORS["exact"], label="exact")
-    ax[2].set_xlim(0, 60); ax[2].set_ylim(-0.6, 1.9)
+    ax[2].set_xlim(0, 60); ax[2].set_ylim(-0.6, 2.4)
     ax[2].set_title("(c) Explicit stability")
     ax[2].set_xlabel("x"); ax[2].set_ylabel("c")
-    ax[2].legend(loc="upper right")
+    ax[2].legend(loc="upper right", handlelength=1.4, fontsize=17, handletextpad=0.5)
     fig.tight_layout()
     savefig(fig, "fig1_diffusion_profiles.png")
     write_csv("diffusion_profile_errors.csv", ["problem", "method", "time", "max_abs_error"], rows)
