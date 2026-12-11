@@ -15,6 +15,9 @@ RUNS = os.path.join(ROOT, "runs")
 RESULTS = os.path.join(ROOT, "results")
 FIGS = os.path.join(ROOT, "docs", "figures")
 
+PHASE = matplotlib.colors.LinearSegmentedColormap.from_list(
+    "phase", [(0.0, "#e0a800"), (0.5, "#000000"), (1.0, "#c0141e")])
+
 COLORS = {"explicit": "#c0392b", "implicit": "#2471a3", "cn": "#239b56",
           "spectral": "#7d3c98", "exact": "#1c2833"}
 LABELS = {"explicit": "explicit", "implicit": "implicit",

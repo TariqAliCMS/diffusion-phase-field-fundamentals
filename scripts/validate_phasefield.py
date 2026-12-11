@@ -16,7 +16,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-from common import FIGS, RESULTS, phasefield, plt, savefig, snapshots, write_csv
+from common import FIGS, PHASE, RESULTS, phasefield, plt, savefig, snapshots, write_csv
 
 DX, DT = 0.5, 0.01
 KAPPA, W, MOB = 1.0, 1.0, 1.0
@@ -139,18 +139,18 @@ def microstructures(ch, ac):
     pick = lambda snaps, times: [min(snaps, key=lambda s: abs(s[0] * DT - T)) for T in times]
     rows = [("Cahn–Hilliard (conserved): spinodal decomposition", pick(ch, (65, 80, 300, 1000))),
             ("Allen–Cahn (non-conserved): domain coarsening", pick(ac, (9, 12, 30, 300)))]
-    fig, axes = plt.subplots(2, 4, figsize=(14, 8.0))
+    fig, axes = plt.subplots(2, 4, figsize=(14, 8.8))
     for r, (title, snaps) in enumerate(rows):
         for a, (s, c) in zip(axes[r], snaps):
-            im = a.imshow(c.T, origin="lower", cmap="RdYlBu_r", vmin=0, vmax=1, interpolation="bilinear")
+            im = a.imshow(c.T, origin="lower", cmap=PHASE, vmin=0, vmax=1, interpolation="bilinear")
             a.set_title(f"t = {s * DT:g}", fontsize=21)
             a.set_xticks([]); a.set_yticks([]); a.grid(False)
         axes[r][1].text(1.03, 1.2, title, transform=axes[r][1].transAxes, ha="center", fontsize=22)
-    fig.subplots_adjust(hspace=0.36, wspace=0.05, right=0.9)
-    cax = fig.add_axes([0.92, 0.2, 0.015, 0.6])
-    cb = fig.colorbar(im, cax=cax, ticks=[0, 0.5, 1])
-    cb.set_label("composition c", fontsize=21)
+    fig.subplots_adjust(hspace=0.36, wspace=0.05, right=0.99, left=0.01, bottom=0.14)
+    cax = fig.add_axes([0.27, 0.055, 0.5, 0.028])
+    cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[0, 0.5, 1])
     cb.ax.tick_params(labelsize=19)
+    fig.text(0.255, 0.069, "c", ha="right", va="center", fontsize=24, fontweight="bold")
     fig.savefig(os.path.join(FIGS, "fig5_microstructures.png"), dpi=170, bbox_inches="tight")
     plt.close(fig)
     print("wrote docs/figures/fig5_microstructures.png")
@@ -168,11 +168,15 @@ def gif(snaps, name, nframes=100):
     idx = np.unique(np.round(np.geomspace(first, len(snaps) - 1, nframes)).astype(int))
     frames = []
     for st, c in [snaps[k] for k in idx]:
-        fig, ax = plt.subplots(figsize=(4.0, 4.45))
-        ax.imshow(c.T, origin="lower", cmap="RdYlBu_r", vmin=0, vmax=1, interpolation="bilinear")
+        fig, ax = plt.subplots(figsize=(4.0, 5.1))
+        im = ax.imshow(c.T, origin="lower", cmap=PHASE, vmin=0, vmax=1, interpolation="bilinear")
         ax.set_title(f"t = {st * DT:g}", fontsize=22)
         ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
-        fig.subplots_adjust(left=0.02, right=0.98, bottom=0.02, top=0.88)
+        fig.subplots_adjust(left=0.02, right=0.98, bottom=0.17, top=0.9)
+        cax = fig.add_axes([0.15, 0.08, 0.7, 0.035])
+        cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[0, 0.5, 1])
+        cb.ax.tick_params(labelsize=14)
+        fig.text(0.13, 0.097, "c", ha="right", va="center", fontsize=17, fontweight="bold")
         fig.canvas.draw()
         frames.append(Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()))
         plt.close(fig)

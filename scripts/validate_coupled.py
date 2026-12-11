@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy.optimize import brentq
 from scipy.special import erfc, exp1
 
-from common import BIN, FIGS, RUNS, plt, savefig, write_csv
+from common import BIN, FIGS, PHASE, RUNS, plt, savefig, write_csv
 
 SUPERSAT = [0.1, 0.2, 0.3, 0.4]
 D = 2.0
@@ -21,8 +21,7 @@ RUNN = dict(nx=512, ny=512, nsteps=100000, nout=500, noise=0.05)
 EARLY = dict(nsteps=200, nout=5)
 COLORS = ["#2166ac", "#67a9cf", "#ef8a62", "#b2182b"]
 CMAP = plt.get_cmap("RdYlBu_r")
-PHASE = matplotlib.colors.LinearSegmentedColormap.from_list(
-    "phase", [(0.0, "#e0a800"), (0.5, "#000000"), (1.0, "#c0141e")])
+
 try:
     FONT = ImageFont.truetype("DejaVuSans-Bold.ttf", 22)
 except OSError:
@@ -285,7 +284,7 @@ def noise_movie(size=360, gap=10, band=60, foot=78, nframes=50):
         img = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy())
         plt.close(fig)
         return img
-    legends = {id(CMAP): bar(CMAP), id(PHASE): bar(PHASE)}
+    legend = bar(PHASE)
     tt = np.array([step(f) * DT for f in files[0]])
     targets = np.concatenate([[0], np.geomspace(0.5, tt[-1], nframes - 1)])
     idx = sorted({int(np.argmin(np.abs(tt - T))) for T in targets})
@@ -294,7 +293,7 @@ def noise_movie(size=360, gap=10, band=60, foot=78, nframes=50):
         cmap = PHASE
         canvas = Image.new("RGB", (width, band + size + foot), "white")
         canvas.paste(head, (0, 0))
-        canvas.paste(legends[id(cmap)], (0, band + size))
+        canvas.paste(legend, (0, band + size))
         for i, fl in enumerate(files):
             c = np.fromfile(fl[k]).reshape(n, n).T[::-1]
             rgb = (cmap(np.clip(c, 0, 1))[..., :3] * 255).astype(np.uint8)
