@@ -213,7 +213,7 @@ def noise_frames(cb, tag="c"):
 
 def noise_snapshots(times=(0, 4, 200, 5000)):
     n = RUNN["nx"]
-    fig, ax = plt.subplots(len(NOISE), len(times), figsize=(4.3 * len(times), 4.6 * len(NOISE) + 0.6))
+    fig, ax = plt.subplots(len(NOISE), len(times), figsize=(4.3 * len(times), 4.6 * len(NOISE) + 1.4))
     for r, cb in enumerate(NOISE):
         fl = noise_frames(cb, "p")
         for k, T in enumerate(times):
@@ -223,11 +223,11 @@ def noise_snapshots(times=(0, 4, 200, 5000)):
             ax[r, k].set_xticks([]); ax[r, k].set_yticks([]); ax[r, k].grid(False)
             ax[r, k].set_title(("initial noise" if T == 0 else f"t = {T:g}"), fontsize=21)
         ax[r, 0].set_ylabel(f"c̄ = {cb:g}", fontsize=23, fontweight="bold")
-    fig.subplots_adjust(left=0.05, right=0.9, wspace=0.05, hspace=0.18, top=0.93, bottom=0.03)
-    cax = fig.add_axes([0.915, 0.15, 0.015, 0.7])
-    cb_ = fig.colorbar(im, cax=cax, ticks=[0, 0.5, 1])
-    cb_.ax.set_yticklabels(["0 matrix", "0.5 interface", "1 precipitate"], fontsize=18)
-    cax.set_title("φ", fontsize=24, fontweight="bold", pad=14)
+    fig.subplots_adjust(left=0.05, right=0.99, wspace=0.05, hspace=0.18, top=0.95, bottom=0.13)
+    cax = fig.add_axes([0.27, 0.055, 0.5, 0.028])
+    cb_ = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[0, 0.5, 1])
+    cb_.ax.set_xticklabels(["0  matrix", "0.5  interface", "1  precipitate"], fontsize=20)
+    fig.text(0.255, 0.069, "φ", ha="right", va="center", fontsize=26, fontweight="bold")
     savefig(fig, "fig7_coupled_noise.png")
 
 

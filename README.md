@@ -182,7 +182,7 @@ t ≈ 1–5 is visible.</em></p>
 The same model, now started from noise: c = c̄ ± 0.05 at random and φ uniformly random
 between 0 and 1, for two mean compositions.
 
-<p align="center"><img src="docs/figures/fig7_coupled_noise.png?v=2" width="100%"></p>
+<p align="center"><img src="docs/figures/fig7_coupled_noise.png?v=3" width="100%"></p>
 
 - **c̄ = 0.5** (equal amounts of both phases): the whole box separates at once into a fine,
   interconnected pattern by t ≈ 4, which then coarsens into a few large domains.
